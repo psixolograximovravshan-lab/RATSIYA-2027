@@ -74,3 +74,83 @@ Telegram.WebApp.expand();
 </script>
 </body>
 </html>
+
+<div id="attestation-test" style="display:none;background:#101d32;color:white;padding:20px;border-radius:15px;margin:15px;">
+  <h2>📝 ATTESTATSIYA TESTI</h2>
+  <p>50 ta savol | 60 daqiqa</p>
+  <div id="timer">60:00</div>
+  <div id="question"></div>
+  <div id="answers"></div>
+  <button onclick="nextQuestion()">Keyingi savol →</button>
+  <p id="progress"></p>
+</div>
+
+<script>
+const questions = [
+{
+q:"Psixik rivojlanishning asosiy harakatlantiruvchi kuchi nima?",
+a:["Ijtimoiy muhit va faoliyat jarayonidagi qarama-qarshiliklar","Faqat biologik yetilish","Faqat irsiy omillar","Faqat ta'lim mazmuni"],
+c:0
+},
+{
+q:"Psixologiyada validlik tushunchasi nimani anglatadi?",
+a:["Metodikaning o‘lchashi kerak bo‘lgan xususiyatni o‘lchash darajasi","Natijalarning takrorlanishi","Savollar soni","Tekshiruv tezligi"],
+c:0
+},
+{
+q:"Erikson nazariyasida o‘smirlik davrining asosiy inqirozi qaysi?",
+a:["Ishonch va ishonchsizlik","Identiklik va rollarning chalkashuvi","Mehnatsevarlik va ojizlik","Yaqinlik va yakkalanish"],
+c:1
+},
+{
+q:"Psixodiagnostik metodikaning ishonchliligi nimani bildiradi?",
+a:["Natijalarning barqarorligini","Savollarning murakkabligini","Tekshiruv davomiyligini","Faqat mazmuniy moslikni"],
+c:0
+},
+{
+q:"Vigotskiy ta'limotidagi yaqin rivojlanish zonasi nimani ifodalaydi?",
+a:["Bolaning mustaqil bajara oladigan ishlarini","Yordam bilan bajara oladigan vazifalar darajasini","Faqat biologik imkoniyatlarni","O‘zlashtirilgan bilimlar yig‘indisini"],
+c:1
+}
+];
+
+let index=0, score=0, answers={};
+let time=3600;
+function showQuestion(){
+ const q=questions[index];
+ document.getElementById("question").innerHTML="<h3>"+(index+1)+". "+q.q+"</h3>";
+ document.getElementById("answers").innerHTML=q.a.map((x,i)=>
+ `<button style="display:block;width:100%;margin:8px 0;background:#293e60;color:white;padding:12px;border:0;border-radius:8px" onclick="choose(${i})">${String.fromCharCode(65+i)}. ${x}</button>`
+ ).join("");
+ document.getElementById("progress").innerText=(index+1)+" / "+questions.length;
+}
+function choose(n){
+ answers[index]=n;
+ document.querySelectorAll("#answers button").forEach((b,i)=>{
+ b.style.background=i===n?"#247b55":"#293e60";
+ });
+}
+function nextQuestion(){
+ if(answers[index]===undefined){alert("Javobni belgilang!");return;}
+ if(index<questions.length-1){index++;showQuestion();}
+ else finish();
+}
+function finish(){
+ score=questions.filter((q,i)=>answers[i]===q.c).length;
+ document.getElementById("question").innerHTML="<h2>Natija: "+score+" / "+questions.length+"</h2>";
+ document.getElementById("answers").innerHTML="";
+ document.getElementById("progress").innerText="Test yakunlandi";
+}
+setInterval(()=>{
+ if(time>0){
+ time--;
+ document.getElementById("timer").innerText=
+ Math.floor(time/60)+":"+String(time%60).padStart(2,"0");
+ }else finish();
+},1000);
+function startAttestationTest(){
+ document.getElementById("home").style.display="none";
+ document.getElementById("attestation-test").style.display="block";
+ showQuestion();
+}
+</script>
