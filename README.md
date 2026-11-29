@@ -52,7 +52,7 @@ footer{text-align:center;color:#8190a9;padding:25px;font-size:12px}
 <div id="psych" class="panel"><button class="back" onclick="home()">← Orqaga</button><h2>🧠 Psixologiya</h2><p>Bu bo‘limda umumiy psixologiya, yosh davrlari psixologiyasi, pedagogik psixologiya va psixodiagnostika mavzulari joylashtiriladi.</p></div>
 <div id="ped" class="panel"><button class="back" onclick="home()">← Orqaga</button><h2>📚 Pedagogika</h2><p>Pedagogika nazariyasi, ta’lim metodlari va pedagogik mahorat materiallari.</p></div>
 <div id="standard" class="panel"><button class="back" onclick="home()">← Orqaga</button><h2>📋 Kasbiy standart</h2><p>Kasbiy standartning 7 ta bo‘limi bo‘yicha o‘quv materiallari.</p></div>
-<div id="tests" class="panel"><button class="back" onclick="home()">← Orqaga</button><h2>📝 Attestatsiya testlari</h2><p>Attestatsiya uchun sinov testlari shu bo‘limda tashkil etiladi.</p><button onclick="alert('Testlar keyingi bosqichda qo‘shiladi')">Testni boshlash</button></div>
+<div id="tests" class="panel"><button class="back" onclick="home()">← Orqaga</button><h2>📝 Attestatsiya testlari</h2><p>Attestatsiya uchun sinov testlari shu bo‘limda tashkil etiladi.</p><button onclick="startAttestationTest()">Testni boshlash</button></div>
 <div id="results" class="panel"><button class="back" onclick="home()">← Orqaga</button><h2>📊 Natijalar</h2><p>Test natijalari va o‘zlashtirish ko‘rsatkichlari.</p></div>
 <div id="ai" class="panel"><button class="back" onclick="home()">← Orqaga</button><h2>🤖 AI yordamchi</h2><p>Sun’iy intellekt yordamchisi keyingi bosqichda ulanadi.</p></div>
 </main>
