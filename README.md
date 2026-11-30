@@ -1,4 +1,4 @@
-
+bu
 <!DOCTYPE html>
 <html lang="uz">
 <head>
@@ -83,33 +83,60 @@ Telegram.WebApp.expand();
 </div>
 
 <script>
+
 const questions = [
-{
-q:"Psixik rivojlanishning asosiy harakatlantiruvchi kuchi nima?",
-a:["Ijtimoiy muhit va faoliyat jarayonidagi qarama-qarshiliklar","Faqat biologik yetilish","Faqat irsiy omillar","Faqat ta'lim mazmuni"],
-c:0
-},
-{
-q:"Psixologiyada validlik tushunchasi nimani anglatadi?",
-a:["Metodikaning o‘lchashi kerak bo‘lgan xususiyatni o‘lchash darajasi","Natijalarning takrorlanishi","Savollar soni","Tekshiruv tezligi"],
-c:0
-},
-{
-q:"Erikson nazariyasida o‘smirlik davrining asosiy inqirozi qaysi?",
-a:["Ishonch va ishonchsizlik","Identiklik va rollarning chalkashuvi","Mehnatsevarlik va ojizlik","Yaqinlik va yakkalanish"],
-c:1
-},
-{
-q:"Psixodiagnostik metodikaning ishonchliligi nimani bildiradi?",
-a:["Natijalarning barqarorligini","Savollarning murakkabligini","Tekshiruv davomiyligini","Faqat mazmuniy moslikni"],
-c:0
-},
-{
-q:"Vigotskiy ta'limotidagi yaqin rivojlanish zonasi nimani ifodalaydi?",
-a:["Bolaning mustaqil bajara oladigan ishlarini","Yordam bilan bajara oladigan vazifalar darajasini","Faqat biologik imkoniyatlarni","O‘zlashtirilgan bilimlar yig‘indisini"],
-c:1
-}
+{q:"Psixik rivojlanishning asosiy harakatlantiruvchi kuchi nima?",a:["Ijtimoiy muhit, faoliyat va ichki qarama-qarshiliklar","Faqat biologik yetilish","Faqat irsiy omillar","Faqat ta'lim mazmuni"],c:0},
+{q:"Psixologiyada validlik nimani anglatadi?",a:["Metodikaning aynan o‘lchanishi lozim bo‘lgan xususiyatni o‘lchashi","Natijalarning takrorlanishi","Savollar soni","Tekshiruv tezligi"],c:0},
+{q:"Erikson nazariyasida o‘smirlik davrining asosiy inqirozi qaysi?",a:["Ishonch va ishonchsizlik","Identiklik va rollarning chalkashuvi","Mehnatsevarlik va ojizlik","Yaqinlik va yakkalanish"],c:1},
+{q:"Psixodiagnostik metodikaning ishonchliligi nimani bildiradi?",a:["Natijalarning barqarorligi va izchilligini","Savollarning murakkabligini","Tekshiruv davomiyligini","Mazmuniy mosligini"],c:0},
+{q:"Vigotskiy ta'limotidagi yaqin rivojlanish zonasi nimani anglatadi?",a:["Mustaqil bajariladigan vazifalar chegarasini","Yordam bilan bajariladigan vazifalar darajasini","Biologik imkoniyatlarni","O‘zlashtirilgan bilimlar yig‘indisini"],c:1},
+{q:"Temperamentning fiziologik asosini kim nerv tizimi xususiyatlari bilan izohlagan?",a:["I.M.Sechenov","I.P.Pavlov","A.N.Leontyev","L.S.Vigotskiy"],c:1},
+{q:"Faoliyat nazariyasida motiv nima?",a:["Faoliyatni undovchi va yo‘naltiruvchi sabab","Harakatning tashqi shakli","Faoliyat natijasi","Ko‘nikmaning avtomatlashuvi"],c:0},
+{q:"Bolaning 3 yosh krizisiga xos belgi qaysi?",a:["Maktabga qiziqish","Negativizm va mustaqillikka intilish","Kasbiy identifikatsiya","Abstrakt tafakkurning to‘liq shakllanishi"],c:1},
+{q:"Proyektiv metodikalarning asosiy xususiyati nima?",a:["Aniq bilimni tekshirish","Noaniq stimullarga shaxsiy mazmun berish orqali xususiyatlarni o‘rganish","Faqat tezkorlikni o‘lchash","Faqat fiziologik ko‘rsatkichlarni qayd etish"],c:1},
+{q:"Aptitude testlar asosan nimani baholaydi?",a:["Hozirgi bilim darajasini","Muayyan faoliyatni egallash imkoniyati va qobiliyatini","Emotsional holatni","Xulqning axloqiy me'yorini"],c:1},
+{q:"Korrelyatsiya koeffitsiyenti +1 ga teng bo‘lsa, bu nimani bildiradi?",a:["Bog‘lanish mavjud emas","Mukammal musbat chiziqli bog‘lanish","Mukammal manfiy bog‘lanish","Sababiylik isbotlangan"],c:1},
+{q:"Representativlik nimani anglatadi?",a:["Tanlanmaning bosh to‘plam xususiyatlarini yetarli aks ettirishi","Testning qisqaligi","Natijaning yuqoriligi","Savollarning bir xil murakkabligi"],c:0},
+{q:"A.V.Petrovskiy yondashuvida shaxs rivojlanishining muhim mexanizmi qaysi?",a:["Faqat biologik yetilish","Ijtimoiy munosabatlar va guruhga kirish jarayonlari","Faqat reflekslar","Faqat irsiyat"],c:1},
+{q:"Piaget nazariyasida formal operatsiyalar bosqichining asosiy xususiyati?",a:["Sensor-motor tajribaga bog‘liqlik","Abstrakt va gipotezali fikrlash","Faqat predmetli harakat","Egotsentrik nutqning ustunligi"],c:1},
+{q:"Kognitiv dissonans nazariyasini kim ishlab chiqqan?",a:["A.Maslow","L.Festinger","K.Rogers","J.Piaget"],c:1},
+{q:"Maslowning ehtiyojlar ierarxiyasida yuqori darajadagi ehtiyoj qaysi?",a:["Fiziologik ehtiyoj","Xavfsizlik","O‘zini ro‘yobga chiqarish","Tegishlilik"],c:2},
+{q:"Shaxsning o‘z imkoniyatlari haqidagi ishonchi Bandura nazariyasida nima deyiladi?",a:["Self-efficacy","Kognitiv dissonans","Identifikatsiya","Katarsis"],c:0},
+{q:"Emotsional intellektning muhim tarkibiy qismi qaysi?",a:["Faqat xotira hajmi","Emotsiyalarni anglash va boshqarish","Faqat IQ","Sensor sezgirlik"],c:1},
+{q:"Stressning umumiy adaptatsion sindromi bosqichlari qaysi?",a:["Motivatsiya–faoliyat–natija","Alarm–qarshilik–holdan toyish","Sezgi–idrok–xotira","Inkor–qabul–moslashuv"],c:1},
+{q:"Psixologik maslahatda faol tinglash nimani o‘z ichiga oladi?",a:["Maslahatchining ko‘p gapirishi","Mijozni diqqat bilan tinglash, aniqlashtirish va aks ettirish","Darhol hukm chiqarish","Muammoni mijoz o‘rniga hal qilish"],c:1},
+{q:"Diagnostikada standartlashtirish nima?",a:["Tekshiruv sharoiti va yo‘riqnomalarini bir xil qilish","Savollarni istalgancha o‘zgartirish","Natijani subyektiv baholash","Faqat bir kishida sinash"],c:0},
+{q:"Kuzatish metodining asosiy cheklovi qaysi?",a:["Xulqni tabiiy sharoitda o‘rganolmasligi","Kuzatuvchi subyektivligi va nazoratning cheklanganligi","Ma'lumot yig‘olmasligi","Faqat laboratoriyada qo‘llanishi"],c:1},
+{q:"Longityud tadqiqot nimasi bilan farqlanadi?",a:["Bir martalik tekshiruv","Bir ishtirokchilarni uzoq vaqt davomida takror o‘rganish","Faqat turli yoshlarni taqqoslash","Faqat eksperiment"],c:1},
+{q:"Kesim (cross-sectional) tadqiqot qanday tashkil etiladi?",a:["Bir shaxs yillar davomida kuzatiladi","Turli guruhlar bir vaqt oralig‘ida taqqoslanadi","Faqat klinik holatlar tahlil qilinadi","Bir guruhga trening beriladi"],c:1},
+{q:"Bolaning o‘yin faoliyati rivojlanishida yetakchi faoliyat bo‘lishi qaysi davrga xos?",a:["Go‘daklik","Maktabgacha yosh","O‘smirlik","Katta yoshlik"],c:1},
+{q:"O‘smirlikda tengdoshlar bilan muloqotning ahamiyati nimada?",a:["Faqat vaqt o‘tkazish","Identiklik va ijtimoiy tajriba shakllanishida","Ota-onaga ehtiyojni butunlay yo‘qotishda","Biologik o‘sishni tezlatishda"],c:1},
+{q:"Kasbiy yo‘naltirishda qaysi yondashuv maqsadga muvofiq?",a:["Faqat ota-ona kasbini tanlash","Qiziqish, qobiliyat, qadriyat va kasb talablari uyg‘unligini baholash","Faqat yuqori daromadga qarash","Faqat baholarga asoslanish"],c:1},
+{q:"Maktab psixologik profilaktikasining asosiy maqsadi?",a:["Muammo yuzaga kelgandan keyin jazolash","Muammolarni erta aniqlash va xavf omillarini kamaytirish","Faqat test o‘tkazish","O‘quvchilarni saralash"],c:1},
+{q:"Konfliktni konstruktiv hal etishning samarali usuli?",a:["Ayblashni kuchaytirish","Tomonlar ehtiyojlarini aniqlash va muzokara","Muammoni inkor qilish","Bir tomonning majburan bo‘ysunishi"],c:1},
+{q:"Sotsiometriya metodining asosiy vazifasi?",a:["Intellektni o‘lchash","Guruhdagi shaxslararo tanlov va munosabatlarni aniqlash","Temperamentni aniqlash","Xotirani baholash"],c:1},
+{q:"Individual yondashuv nimani nazarda tutadi?",a:["Barchaga bir xil talab va usul","O‘quvchining individual xususiyatlariga mos ta'sir","Faqat yuqori o‘zlashtiruvchilar bilan ishlash","Talablarni bekor qilish"],c:1},
+{q:"Pedagogik mahoratning muhim tarkibi qaysi?",a:["Faqat fan bilimlari","Kasbiy bilim, pedagogik texnika, muloqot va refleksiya","Faqat qattiqqo‘llik","Faqat tajriba"],c:1},
+{q:"Pedagogik takt nimani ifodalaydi?",a:["Talabni doimo keskin qo‘yish","Vaziyatga mos, hurmatli va me'yorli pedagogik ta'sir","O‘quvchini omma oldida tanqid qilish","Qoidalarni o‘zgartirmaslik"],c:1},
+{q:"Formativ baholashning asosiy vazifasi?",a:["Faqat yakuniy ball chiqarish","O‘qish jarayonida fikr-mulohaza orqali o‘rganishni yaxshilash","O‘quvchilarni reytingga ajratish","Faqat nazorat ishlarini ko‘paytirish"],c:1},
+{q:"Differensial ta'lim nimaga asoslanadi?",a:["O‘quvchilarning ehtiyoj va tayyorgarlik farqlariga","Faqat bir xil topshiriqqa","Faqat sinf yoshiga","Faqat darslik hajmiga"],c:0},
+{q:"Inklyuziv ta'limning asosiy tamoyili?",a:["Alohida ehtiyojli bolalarni ajratish","Ta'limda teng ishtirok va zarur moslashtirishlarni ta'minlash","Barcha bolaga bir xil metodni majburlash","Faqat maxsus muassasada o‘qitish"],c:1},
+{q:"Pedagogik refleksiya nima?",a:["O‘z pedagogik faoliyatini tahlil va baholash","O‘quvchilarni kuzatish bilangina cheklanish","Dars rejasini yodlash","Baholarni hisoblash"],c:0},
+{q:"Samarali qayta aloqa qanday bo‘lishi kerak?",a:["Shaxsni baholovchi va umumiy","Aniq, o‘z vaqtida va rivojlanishga yo‘naltirilgan","Faqat xatolarni sanovchi","Faqat yakunda beriladigan"],c:1},
+{q:"Pedagogik muloqotda empatiya nimani bildiradi?",a:["O‘quvchining kechinmalarini tushunishga intilish","O‘quvchi bilan doim rozi bo‘lish","Talablarni bekor qilish","Muammoni e'tiborsiz qoldirish"],c:0},
+{q:"Dars maqsadining SMART xususiyati qaysi?",a:["Umumiy va mavhum bo‘lishi","Aniq, o‘lchanadigan, erishiladigan, relevant va muddatli bo‘lishi","Faqat o‘qituvchi faoliyatini ifodalashi","Faqat mazmunni sanashi"],c:1},
+{q:"Kasbiy standartning asosiy vazifasi nima?",a:["Kasb bo‘yicha mehnat faoliyati va kompetensiyalarga talablarni belgilash","Faqat ish jadvalini tuzish","Faqat ish haqini belgilash","Faqat ta'til muddatini belgilash"],c:0},
+{q:"Mehnat faoliyatini rejalashtirishda birinchi navbatda nima aniqlanadi?",a:["Tasodifiy tadbirlar","Maqsad, vazifalar va kutiladigan natijalar","Hisobot shakli","Tadbirlar soni"],c:1},
+{q:"Kompetensiya tushunchasi nimani qamrab oladi?",a:["Faqat nazariy bilimni","Bilim, ko‘nikma, malaka va ularni vaziyatda qo‘llash qobiliyatini","Faqat ish tajribasini","Faqat diplomni"],c:1},
+{q:"Kasbiy etikaning muhim talabi qaysi?",a:["Mijoz ma'lumotlarini oshkor qilish","Maxfiylik, hurmat va zarar yetkazmaslik","Shaxsiy fikrni majburlash","Kamsituvchi munosabat"],c:1},
+{q:"Maktab psixologining hujjat yuritishida muhim tamoyil?",a:["Ma'lumotni taxmin asosida yozish","Aniqlik, maxfiylik va tegishli me'yorlarga rioya qilish","Barcha ma'lumotni ochiq e'lon qilish","Hujjatlarni norasmiy yuritish"],c:1},
+{q:"Monitoring nima?",a:["Bir martalik tadbir","Jarayon va natijalarni muntazam kuzatish hamda tahlil qilish","Faqat yakuniy imtihon","Faqat suhbat"],c:1},
+{q:"Psixologik xizmat samaradorligini baholashda nima muhim?",a:["Faqat o‘tkazilgan tadbirlar soni","Maqsad, natija, dinamika va sifat ko‘rsatkichlarini tahlil qilish","Faqat qatnashchilar soni","Faqat hisobot hajmi"],c:1},
+{q:"Psixologik yordamda rozilik tamoyili nimani anglatadi?",a:["Mijozga maqsad va jarayon tushuntirilib, ixtiyoriy roziligi olinadi","Har qanday tekshiruv majburiy","Rozilik faqat rahbardan olinadi","Natija mijozga aytilmaydi"],c:0},
+{q:"Kasbiy rivojlanishning samarali usuli qaysi?",a:["O‘z malakasini oshirishni to‘xtatish","Refleksiya, trening, tajriba almashish va uzluksiz o‘qish","Faqat eski usullarni qo‘llash","Boshqalarning ishini ko‘chirish"],c:1},
+{q:"Psixologik xavfsiz muhitning belgisi?",a:["Qo‘rqitish va kamsitish","Hurmat, ishonch va fikr bildirish imkoniyati","Doimiy raqobat","Xatolar uchun jazolash"],c:1}
 ];
+
 
 let index=0, score=0, answers={};
 let time=3600;
