@@ -438,7 +438,6 @@ document.getElementById("saved-result").innerText=
 "Oxirgi natija: "+score+" / "+questions.length+
 " ("+Math.round(score/questions.length*100)+"%)";
 }
-</script>
 function saveTestResult(score, total) {
     let results = JSON.parse(localStorage.getItem("attestationResults") || "[]");
 
