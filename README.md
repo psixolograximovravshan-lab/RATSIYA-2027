@@ -63,6 +63,10 @@ main{padding:10px}
 <div class="welcome">
 <h2>Xush kelibsiz!</h2>
 <p>Bilimingizni oshiring, testlarda qatnashing va attestatsiyaga tayyorlaning.</p>
+</div><div class="item" style="margin-bottom:15px;">
+<b>👤 Shaxsiy kabinet</b>
+<span>Telegram profilingiz va shaxsiy natijalaringiz</span>
+<button onclick="openPage('profile')">Kabinetga kirish</button>
 </div>
 
 <h2>O‘quv bo‘limlari</h2>
@@ -142,6 +146,18 @@ main{padding:10px}
 <button class="back" onclick="home()">← Orqaga</button>
 <h2>🤖 AI yordamchi</h2>
 <p>Sun’iy intellekt yordamchisi keyingi bosqichda ulanadi.</p>
+</div><div id="profile" class="panel">
+<button class="back" onclick="home()">← Orqaga</button>
+<h2>👤 Shaxsiy kabinet</h2>
+
+<div class="welcome">
+<p>Ism: <b id="profile-name">Yuklanmoqda...</b></p>
+<p>Telegram username: <b id="profile-username">—</b></p>
+<p>Telegram ID: <b id="profile-id">—</b></p>
+</div>
+
+<h3>📊 Mening natijalarim</h3>
+<div id="profile-results">Natijalar hali mavjud emas.</div>
 </div>
 
 <div id="attestation-test">
@@ -198,6 +214,10 @@ function openPage(id){
 document.getElementById('home').style.display='none';
 document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
 document.getElementById(id).classList.add('active');
+
+if(id==='profile'){
+loadProfile();
+}
 }
 
 function home(){
@@ -441,6 +461,30 @@ function showTestHistory() {
         : "Hozircha natijalar mavjud emas.";
 
     document.getElementById("saved-result").innerHTML = text;
+}function loadProfile(){
+    const tg = window.Telegram.WebApp;
+    const user = tg.initDataUnsafe?.user;
+
+    if(user){
+        document.getElementById('profile-name').innerText =
+            [user.first_name, user.last_name].filter(Boolean).join(' ');
+
+        document.getElementById('profile-username').innerText =
+            user.username ? '@' + user.username : 'Username mavjud emas';
+
+        document.getElementById('profile-id').innerText = user.id;
+    } else {
+        document.getElementById('profile-name').innerText = 'Telegram orqali oching';
+        document.getElementById('profile-username').innerText = '—';
+        document.getElementById('profile-id').innerText = '—';
+    }
+
+    const results = JSON.parse(localStorage.getItem('attestationResults') || '[]');
+
+    document.getElementById('profile-results').innerHTML =
+        results.length
+        ? results.map((r,i) => `${i+1}. ${r.score}/${r.total} ball — ${r.date}`).join('<br>')
+        : 'Natijalar hali mavjud emas.';
 }
 </script>
 </body>
