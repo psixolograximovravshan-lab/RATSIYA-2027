@@ -134,7 +134,7 @@ main{padding:10px}
 <div id="results" class="panel">
 <button class="back" onclick="home()">← Orqaga</button>
 <h2>📊 Natijalar</h2>
-<p>Test natijalari va o‘zlashtirish ko‘rsatkichlari.</p>
+<p>Test natijalari va o‘zlashtirish ko‘rsatkichlari.</p><button onclick="showTestHistory()">📊 Natijalar tarixini ko‘rish</button>
 <div id="saved-result">Hozircha test natijasi yo‘q.</div>
 </div>
 
@@ -381,6 +381,7 @@ testFinished=true;
 clearInterval(timerInterval);
 
 score=questions.filter((q,i)=>answers[i]===q.c).length;
+  saveTestResult(score, questions.length);
 
 document.getElementById("attestation-test").style.display="none";
 document.getElementById("result").style.display="block";
@@ -418,6 +419,29 @@ document.getElementById("saved-result").innerText=
 " ("+Math.round(score/questions.length*100)+"%)";
 }
 </script>
+function saveTestResult(score, total) {
+    let results = JSON.parse(localStorage.getItem("attestationResults") || "[]");
 
+    results.push({
+        score: score,
+        total: total,
+        date: new Date().toLocaleString("uz-UZ")
+    });
+
+    localStorage.setItem("attestationResults", JSON.stringify(results));
+}
+
+function showTestHistory() {
+    let results = JSON.parse(localStorage.getItem("attestationResults") || "[]");
+
+    let text = results.length
+        ? results.map((r, i) =>
+            `${i + 1}. ${r.score}/${r.total} ball — ${r.date}`
+          ).join("<br>")
+        : "Hozircha natijalar mavjud emas.";
+
+    document.getElementById("saved-result").innerHTML = text;
+}
+</script>
 </body>
 </html>
