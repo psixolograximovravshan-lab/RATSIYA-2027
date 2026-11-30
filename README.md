@@ -1,4 +1,4 @@
-
+bu
 <!DOCTYPE html>
 <html lang="uz">
 <head>
@@ -438,6 +438,7 @@ document.getElementById("saved-result").innerText=
 "Oxirgi natija: "+score+" / "+questions.length+
 " ("+Math.round(score/questions.length*100)+"%)";
 }
+
 function saveTestResult(score, total) {
     let results = JSON.parse(localStorage.getItem("attestationResults") || "[]");
 
@@ -450,7 +451,7 @@ function saveTestResult(score, total) {
     localStorage.setItem("attestationResults", JSON.stringify(results));
 }
 
-function loadProfile(){
+function showTestHistory() {
     let results = JSON.parse(localStorage.getItem("attestationResults") || "[]");
 
     let text = results.length
@@ -460,31 +461,36 @@ function loadProfile(){
         : "Hozircha natijalar mavjud emas.";
 
     document.getElementById("saved-result").innerHTML = text;
-}function loadProfile(){
+}
+
+function loadProfile() {
     const tg = window.Telegram.WebApp;
     const user = tg.initDataUnsafe?.user;
 
-    if(user){
-        document.getElementById('profile-name').innerText =
-            [user.first_name, user.last_name].filter(Boolean).join(' ');
+    if (user) {
+        document.getElementById("profile-name").innerText =
+            [user.first_name, user.last_name].filter(Boolean).join(" ");
 
-        document.getElementById('profile-username').innerText =
-            user.username ? '@' + user.username : 'Username mavjud emas';
+        document.getElementById("profile-username").innerText =
+            user.username ? "@" + user.username : "Username mavjud emas";
 
-        document.getElementById('profile-id').innerText = user.id;
+        document.getElementById("profile-id").innerText = user.id;
     } else {
-        document.getElementById('profile-name').innerText = 'Telegram orqali oching';
-        document.getElementById('profile-username').innerText = '—';
-        document.getElementById('profile-id').innerText = '—';
+        document.getElementById("profile-name").innerText = "Telegram orqali oching";
+        document.getElementById("profile-username").innerText = "—";
+        document.getElementById("profile-id").innerText = "—";
     }
 
-    const results = JSON.parse(localStorage.getItem('attestationResults') || '[]');
+    const results = JSON.parse(localStorage.getItem("attestationResults") || "[]");
 
-    document.getElementById('profile-results').innerHTML =
+    document.getElementById("profile-results").innerHTML =
         results.length
-        ? results.map((r,i) => `${i+1}. ${r.score}/${r.total} ball — ${r.date}`).join('<br>')
-        : 'Natijalar hali mavjud emas.';
+        ? results.map((r, i) =>
+            `${i + 1}. ${r.score}/${r.total} ball — ${r.date}`
+          ).join("<br>")
+        : "Natijalar hali mavjud emas.";
 }
+  
 </script>
 </body>
 </html>
