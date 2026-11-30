@@ -491,6 +491,32 @@ function loadProfile() {
         : "Natijalar hali mavjud emas.";
 }
   
-</script>
+</async function sendResultToSupabase(score, total) {
+    const tg = window.Telegram.WebApp;
+
+    const response = await fetch(
+        "SUPABASE_FUNCTION_URL",
+        {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "apikey": "SUPABASE_PUBLISHABLE_KEY"
+            },
+            body: JSON.stringify({
+                initData: tg.initData,
+                score: score,
+                total: total
+            })
+        }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+        throw new Error(result.error || "Natijani saqlashda xato");
+    }
+
+    return result;
+}script>
 </body>
 </html>
