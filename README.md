@@ -154,10 +154,29 @@ function choose(n){
  b.style.background=i===n?"#247b55":"#293e60";
  });
 }
-function nextQuestion(){
- if(answers[index]===undefined){alert("Javobni belgilang!");return;}
- if(index<questions.length-1){index++;showQuestion();}
- else finish();
+function nextQuestion() {
+    if (selectedAnswer === null) {
+        alert("Avval javobni tanlang!");
+        return;
+    }
+
+    answers[currentQuestion] = selectedAnswer;
+
+    if (currentQuestion < questions.length - 1) {
+        currentQuestion++;
+        selectedAnswer = answers[currentQuestion] ?? null;
+        showQuestion();
+    } else {
+        finish();
+    }
+}
+
+function previousQuestion() {
+    if (currentQuestion > 0) {
+        currentQuestion--;
+        selectedAnswer = answers[currentQuestion] ?? null;
+        showQuestion();
+    }
 }
 function finish(){
  score=questions.filter((q,i)=>answers[i]===q.c).length;
