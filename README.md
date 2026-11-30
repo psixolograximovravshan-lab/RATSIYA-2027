@@ -4,60 +4,86 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ATTESTATSIYA AI PRO</title>
+
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 
 <style>
 *{box-sizing:border-box}
+
 body{
  margin:0;
- font-family:Arial,sans-serif;
  background:#0b1220;
  color:white;
+ font-family:Arial,sans-serif;
 }
+
 header{
  background:#172554;
- padding:20px;
+ padding:22px 10px;
  text-align:center;
 }
+
 header h1{margin:0;font-size:22px}
-header p{color:#bfdbfe;margin-bottom:0}
-.container{padding:15px;max-width:800px;margin:auto}
+header p{color:#bfdbfe;font-size:13px}
+
+.container{
+ max-width:800px;
+ margin:auto;
+ padding:15px;
+}
+
+.panel{display:none}
+.panel.active{display:block}
+
 .grid{
  display:grid;
  grid-template-columns:1fr 1fr;
  gap:12px;
 }
-.item,.panel,.card{
+
+.item,.card{
  background:#172033;
  border:1px solid #334155;
- border-radius:13px;
- padding:16px;
+ border-radius:12px;
+ padding:15px;
  margin-bottom:12px;
 }
-.item b{display:block;font-size:16px;margin-bottom:8px}
-.item span{font-size:13px;color:#cbd5e1}
+
+.item b{
+ display:block;
+ margin-bottom:8px;
+}
+
+.item span{
+ color:#cbd5e1;
+ font-size:13px;
+}
+
 button{
  background:#2563eb;
  color:white;
  border:0;
- padding:12px 15px;
  border-radius:9px;
+ padding:12px;
+ margin-top:10px;
  cursor:pointer;
  font-size:14px;
- margin-top:10px;
 }
-button:disabled{opacity:.5}
+
+.item button{width:100%}
+
 .back{background:#475569}
-.panel{display:none}
-.panel.active{display:block}
+
 h2{color:#93c5fd}
+
 .topic{
  background:#263449;
- padding:13px;
- border-radius:9px;
+ padding:14px;
  margin:10px 0;
+ border-radius:9px;
  cursor:pointer;
 }
+
 .topic-content{
  display:none;
  background:#111827;
@@ -65,6 +91,7 @@ h2{color:#93c5fd}
  border-radius:9px;
  line-height:1.6;
 }
+
 .option{
  display:block;
  width:100%;
@@ -72,19 +99,23 @@ h2{color:#93c5fd}
  background:#263449;
  margin:8px 0;
 }
+
 .option.selected{background:#047857}
-#timer{font-size:20px;color:#facc15;font-weight:bold}
-.small{font-size:13px;color:#cbd5e1}
-input{
- width:100%;
- padding:12px;
- border-radius:8px;
- border:1px solid #475569;
- background:#0f172a;
- color:white;
- margin:8px 0;
+
+#timer{
+ color:#facc15;
+ font-size:22px;
+ font-weight:bold;
+ margin:15px 0;
 }
-footer{text-align:center;padding:20px;color:#94a3b8;font-size:12px}
+
+footer{
+ text-align:center;
+ padding:20px;
+ color:#94a3b8;
+ font-size:12px;
+}
+
 @media(max-width:450px){
  .grid{grid-template-columns:1fr}
 }
@@ -95,10 +126,12 @@ footer{text-align:center;padding:20px;color:#94a3b8;font-size:12px}
 
 <header>
 <h1>🧠 ATTESTATSIYA AI PRO</h1>
-<p>Psixologlar uchun bilim va tayyorgarlik platformasi</p>
+<p>Psixologlar uchun tayyorgarlik platformasi</p>
 </header>
 
 <div class="container">
+
+<!-- BOSH SAHIFA -->
 
 <div id="home" class="panel active">
 
@@ -149,77 +182,73 @@ footer{text-align:center;padding:20px;color:#94a3b8;font-size:12px}
 
 <div id="psych" class="panel">
 <button class="back" onclick="home()">← Orqaga</button>
-<h2>🧠 Psixologiya nazariy bilimlari</h2>
+<h2>🧠 Psixologiya</h2>
 
 <div class="topic" onclick="toggleTopic('t1')">1. Umumiy psixologiya</div>
 <div class="topic-content" id="t1">
 <h3>Umumiy psixologiya</h3>
-<p>Umumiy psixologiya — inson psixikasi, uning qonuniyatlari, faoliyati va rivojlanish mexanizmlarini o‘rganuvchi fan.</p>
-<p><b>Psixika</b> — borliqning inson miyasida aks etish shakli.</p>
-<p><b>Psixologiya</b> atamasi yunoncha “psyche” — ruh va “logos” — ta’limot so‘zlaridan olingan.</p>
-<p><b>Psixik jarayonlar:</b> sezgi, idrok, xotira, tafakkur, xayol, diqqat.</p>
-<p><b>Psixik holatlar:</b> kayfiyat, stress, affekt, ruhiy zo‘riqish.</p>
+<p>Umumiy psixologiya inson psixikasi, psixik jarayonlar, holatlar va shaxs xususiyatlarini o‘rganadi.</p>
+<p><b>Psixika</b> — borliqning miya tomonidan aks ettirilishidir.</p>
+<p><b>Psixik jarayonlar:</b> sezgi, idrok, diqqat, xotira, tafakkur, xayol.</p>
+<p><b>Psixik holatlar:</b> stress, kayfiyat, affekt, ruhiy zo‘riqish.</p>
 <p><b>Psixik xususiyatlar:</b> temperament, xarakter, qobiliyat.</p>
-<p><b>Asosiy olimlar:</b> V. Vundt, I.M. Sechenov, I.P. Pavlov, L.S. Vigotskiy, S.L. Rubinshteyn.</p>
+<p><b>Olimlar:</b> V. Vundt, I.M. Sechenov, I.P. Pavlov, L.S. Vigotskiy, S.L. Rubinshteyn.</p>
 </div>
 
 <div class="topic" onclick="toggleTopic('t2')">2. Bilish jarayonlari</div>
 <div class="topic-content" id="t2">
 <h3>Bilish jarayonlari</h3>
-<p>Bilish jarayonlari insonning atrof-muhitni anglashiga yordam beradigan psixik jarayonlardir.</p>
 <p><b>Sezgi</b> — narsa va hodisalarning ayrim xususiyatlarini aks ettirish.</p>
 <p><b>Idrok</b> — narsa va hodisalarni yaxlit holda aks ettirish.</p>
-<p><b>Diqqat</b> — ongning muayyan obyektga yo‘naltirilishi va jamlanishi.</p>
-<p><b>Xotira</b> — ma’lumotni esda olib qolish, saqlash va qayta tiklash jarayoni.</p>
-<p><b>Tafakkur</b> — voqelikni umumlashtirib va bilvosita aks ettirish jarayoni.</p>
-<p><b>Xayol</b> — avvalgi tajriba asosida yangi obrazlar yaratish.</p>
+<p><b>Diqqat</b> — ongning muayyan obyektga yo‘naltirilishi.</p>
+<p><b>Xotira</b> — ma’lumotni esda olib qolish, saqlash va qayta tiklash.</p>
+<p><b>Tafakkur</b> — voqelikni umumlashtirib va bilvosita aks ettirish.</p>
+<p><b>Xayol</b> — yangi obrazlar yaratish jarayoni.</p>
 </div>
 
 <div class="topic" onclick="toggleTopic('t3')">3. Shaxs psixologiyasi</div>
 <div class="topic-content" id="t3">
 <h3>Shaxs psixologiyasi</h3>
-<p>Shaxs — ijtimoiy munosabatlar va ongli faoliyat subyekti bo‘lgan inson.</p>
 <p><b>Individ</b> — inson zotining alohida vakili.</p>
-<p><b>Individuallik</b> — insonning o‘ziga xos psixologik xususiyatlari majmui.</p>
+<p><b>Shaxs</b> — ijtimoiy munosabatlar va ongli faoliyat subyekti.</p>
+<p><b>Individuallik</b> — insonning o‘ziga xos xususiyatlari.</p>
 <p><b>Temperament</b> — psixik faoliyatning dinamik xususiyatlari.</p>
 <p>Temperament turlari: sangvinik, xolerik, flegmatik, melanxolik.</p>
-<p><b>Xarakter</b> — shaxsning faoliyati va munosabatlarida namoyon bo‘ladigan barqaror xususiyatlar majmui.</p>
-<p><b>Qobiliyat</b> — faoliyatni muvaffaqiyatli bajarishga yordam beruvchi individual xususiyat.</p>
-<p><b>Motiv</b> — faoliyatga undovchi ichki sabab.</p>
+<p><b>Xarakter</b> — shaxsning barqaror individual xususiyatlari.</p>
+<p><b>Qobiliyat</b> — faoliyatni muvaffaqiyatli bajarishga yordam beruvchi xususiyat.</p>
 </div>
 
 <div class="topic" onclick="toggleTopic('t4')">4. Yosh davrlari psixologiyasi</div>
 <div class="topic-content" id="t4">
 <h3>Yosh davrlari psixologiyasi</h3>
-<p>Yosh davrlari psixologiyasi inson psixikasining ontogenez davomida rivojlanish qonuniyatlarini o‘rganadi.</p>
-<p><b>Ontogenez</b> — individning tug‘ilishidan umrining oxirigacha bo‘lgan individual rivojlanish jarayoni.</p>
+<p>Inson psixikasining yoshga bog‘liq rivojlanish qonuniyatlarini o‘rganadi.</p>
+<p><b>Ontogenez</b> — insonning individual rivojlanish jarayoni.</p>
 <p>Asosiy davrlar: chaqaloqlik, go‘daklik, ilk bolalik, maktabgacha yosh, kichik maktab yoshi, o‘smirlik, o‘spirinlik va yetuklik.</p>
-<p><b>L.S. Vigotskiy</b> — yaqin rivojlanish zonasi tushunchasini ishlab chiqqan.</p>
-<p><b>Erik Erikson</b> — psixososial rivojlanish bosqichlari nazariyasi muallifi.</p>
-<p><b>J. Piaje</b> — bolalarda kognitiv rivojlanish bosqichlarini o‘rgangan.</p>
+<p><b>L.S. Vigotskiy</b> — yaqin rivojlanish zonasi.</p>
+<p><b>J. Piaje</b> — kognitiv rivojlanish bosqichlari.</p>
+<p><b>E. Erikson</b> — psixososial rivojlanish nazariyasi.</p>
 </div>
 
 <div class="topic" onclick="toggleTopic('t5')">5. Pedagogik psixologiya</div>
 <div class="topic-content" id="t5">
 <h3>Pedagogik psixologiya</h3>
-<p>Pedagogik psixologiya ta’lim-tarbiya jarayonida inson psixikasining rivojlanish qonuniyatlarini o‘rganadi.</p>
+<p>Ta’lim va tarbiya jarayonida psixik rivojlanish qonuniyatlarini o‘rganadi.</p>
 <p><b>Ta’lim</b> — bilim, ko‘nikma va malakalarni egallash jarayoni.</p>
-<p><b>Tarbiya</b> — shaxsning ijtimoiy va axloqiy sifatlarini shakllantirish jarayoni.</p>
-<p><b>Pedagogik qobiliyat</b> — ta’lim-tarbiya faoliyatini samarali tashkil etishga yordam beradigan individual xususiyatlar.</p>
-<p><b>Motivatsiya</b> — o‘quv faoliyatiga undovchi sabablar tizimi.</p>
+<p><b>Tarbiya</b> — shaxsning ijtimoiy va axloqiy sifatlarini shakllantirish.</p>
+<p><b>Motivatsiya</b> — faoliyatga undovchi sabablar tizimi.</p>
+<p><b>Pedagogik qobiliyat</b> — pedagogik faoliyatni samarali bajarishga yordam beruvchi xususiyatlar.</p>
 </div>
 
 <div class="topic" onclick="toggleTopic('t6')">6. Psixodiagnostika</div>
 <div class="topic-content" id="t6">
 <h3>Psixodiagnostika</h3>
-<p>Psixodiagnostika — shaxsning individual-psixologik xususiyatlarini aniqlash va baholash usullari haqidagi soha.</p>
+<p>Shaxsning individual-psixologik xususiyatlarini aniqlash va baholash sohasi.</p>
 <p><b>Test</b> — standartlashtirilgan psixologik o‘lchov vositasi.</p>
-<p><b>Validlik</b> — metodikaning aynan o‘lchashi kerak bo‘lgan xususiyatni o‘lchash darajasi.</p>
-<p><b>Ishonchlilik</b> — natijalarning barqarorligi va takroriy o‘lchashda yaqin chiqishi.</p>
-<p><b>Reprezentativlik</b> — tanlanmaning bosh to‘plam xususiyatlarini qay darajada aks ettirishi.</p>
+<p><b>Validlik</b> — metodikaning o‘lchashi kerak bo‘lgan xususiyatni o‘lchash darajasi.</p>
+<p><b>Ishonchlilik</b> — natijalarning barqarorligi.</p>
+<p><b>Reprezentativlik</b> — tanlanmaning bosh to‘plamni qay darajada aks ettirishi.</p>
 <p>Metodlar: kuzatish, suhbat, anketa, test, faoliyat mahsulini tahlil qilish.</p>
 </div>
-
 </div>
 
 <!-- PEDAGOGIKA -->
@@ -227,7 +256,7 @@ footer{text-align:center;padding:20px;color:#94a3b8;font-size:12px}
 <div id="ped" class="panel">
 <button class="back" onclick="home()">← Orqaga</button>
 <h2>📚 Pedagogika</h2>
-<p>Ushbu bo‘limda pedagogika, ta’lim-tarbiya nazariyasi, pedagogik mahorat va ta’lim metodlari bo‘yicha materiallar joylashtiriladi.</p>
+<p>Bu bo‘limda pedagogika, ta’lim-tarbiya nazariyasi, pedagogik mahorat va ta’lim metodlari joylashtiriladi.</p>
 </div>
 
 <!-- KASBIY STANDART -->
@@ -235,7 +264,7 @@ footer{text-align:center;padding:20px;color:#94a3b8;font-size:12px}
 <div id="standard" class="panel">
 <button class="back" onclick="home()">← Orqaga</button>
 <h2>📋 Kasbiy standart</h2>
-<p>Ushbu bo‘limda maktab psixologining kasbiy faoliyati, mehnat vazifalari, bilim va ko‘nikmalariga qo‘yiladigan talablar joylashtiriladi.</p>
+<p>Bu bo‘limda maktab psixologining kasbiy faoliyati, vazifalari, bilim va ko‘nikmalariga qo‘yiladigan talablar joylashtiriladi.</p>
 </div>
 
 <!-- TEST -->
@@ -258,7 +287,7 @@ footer{text-align:center;padding:20px;color:#94a3b8;font-size:12px}
 <h2>📊 Test natijasi</h2>
 <h3 id="result-score"></h3>
 <p id="result-percent"></p>
-<button onclick="showHistory()">Natijalar tarixini ko‘rish</button>
+<button onclick="showHistory()">Natijalar tarixi</button>
 <button onclick="home()">Bosh sahifa</button>
 </div>
 
@@ -274,31 +303,33 @@ footer{text-align:center;padding:20px;color:#94a3b8;font-size:12px}
 
 <div id="profile" class="panel">
 <button class="back" onclick="home()">← Orqaga</button>
-<h2>👤 Mening profilim</h2>
+<h2>👤 Profil</h2>
 <p id="profile-name">Foydalanuvchi</p>
 <p id="profile-id"></p>
-<p class="small">Telegram orqali kirgan foydalanuvchi ma’lumotlari.</p>
 </div>
 
 </div>
 
 <footer>
-ATTESTATSIYA AI PRO | Psixologlar uchun tayyorgarlik platformasi
+ATTESTATSIYA AI PRO
 </footer>
 
 <script>
 
 /* TELEGRAM */
 
-const tg = window.Telegram.WebApp;
+const tg=window.Telegram.WebApp;
 tg.ready();
 tg.expand();
 
 /* SAHIFALAR */
 
 function openPage(id){
- document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+ document.querySelectorAll('.panel').forEach(p=>{
+  p.classList.remove('active');
+ });
  document.getElementById(id).classList.add('active');
+
  if(id==='profile') loadProfile();
 }
 
@@ -322,7 +353,7 @@ function loadProfile(){
   document.getElementById('profile-id').textContent=
    'Telegram ID: '+user.id;
  }else{
-  document.getElementById('profile-name').textContent='Telegram foydalanuvchisi';
+  document.getElementById('profile-name').textContent='Foydalanuvchi';
   document.getElementById('profile-id').textContent='Telegram ma’lumoti topilmadi';
  }
 }
@@ -330,31 +361,31 @@ function loadProfile(){
 /* TEST SAVOLLARI */
 
 const questions=[
-{
- q:"Psixologiya fanining asosiy predmeti nima?",
- a:["Insonning anatomik tuzilishi","Psixika va uning qonuniyatlari","Faqat inson xulq-atvori","Ijtimoiy munosabatlar"],
- c:1
-},
-{
- q:"Validlik tushunchasi nimani anglatadi?",
- a:["Test natijalarining tezligini","Metodikaning kerakli xususiyatni o‘lchashini","Savollar sonini","Natijalarni hisoblashni"],
- c:1
-},
-{
- q:"Yaqin rivojlanish zonasi tushunchasi qaysi olimga tegishli?",
- a:["J. Piaje","Z. Freyd","L.S. Vigotskiy","A. Maslou"],
- c:2
-},
-{
- q:"Idrok qanday jarayon?",
- a:["Narsalarning ayrim xususiyatlarini aks ettirish","Narsalarni yaxlit holda aks ettirish","Ma’lumotni esda saqlash","Yangi obraz yaratish"],
- c:1
-},
-{
- q:"Temperamentning klassik turlari nechta?",
- a:["Ikki","Uch","To‘rt","Besh"],
- c:2
-}
+ {
+  q:"Psixologiya fanining predmeti nima?",
+  a:["Anatomiya","Psixika va uning qonuniyatlari","Fiziologiya","Ijtimoiy muhit"],
+  c:1
+ },
+ {
+  q:"Yaqin rivojlanish zonasi tushunchasi qaysi olimga tegishli?",
+  a:["J. Piaje","L.S. Vigotskiy","Z. Freyd","A. Maslou"],
+  c:1
+ },
+ {
+  q:"Validlik nima?",
+  a:["Natijalar soni","Metodikaning kerakli xususiyatni o‘lchashi","Savollar murakkabligi","Test davomiyligi"],
+  c:1
+ },
+ {
+  q:"Idrok nima?",
+  a:["Ayrim xususiyatlarni aks ettirish","Narsalarni yaxlit aks ettirish","Esda saqlash","Xayol qilish"],
+  c:1
+ },
+ {
+  q:"Klassik temperament turlari nechta?",
+  a:["2 ta","3 ta","4 ta","5 ta"],
+  c:2
+ }
 ];
 
 let current=0;
@@ -375,10 +406,15 @@ function startTest(){
  showQuestion();
 
  clearInterval(timerInterval);
+
+ document.getElementById('timer').textContent='60:00';
+
  timerInterval=setInterval(()=>{
   seconds--;
+
   let m=Math.floor(seconds/60);
   let s=seconds%60;
+
   document.getElementById('timer').textContent=
    String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
 
@@ -386,7 +422,7 @@ function startTest(){
  },1000);
 }
 
-/* SAVOLNI KO‘RSATISH */
+/* SAVOLLAR */
 
 function showQuestion(){
  const q=questions[current];
@@ -404,7 +440,9 @@ function showQuestion(){
   btn.className='option';
   btn.textContent=String.fromCharCode(65+index)+') '+option;
 
-  if(answers[current]===index) btn.classList.add('selected');
+  if(answers[current]===index){
+   btn.classList.add('selected');
+  }
 
   btn.onclick=()=>{
    answers[current]=index;
@@ -432,7 +470,9 @@ function previousQuestion(){
 /* NATIJANI SAQLASH */
 
 function saveTestResult(score,total){
- let results=JSON.parse(localStorage.getItem('attestationResults')||'[]');
+ const results=JSON.parse(
+  localStorage.getItem('attestationResults')||'[]'
+ );
 
  results.push({
   score:score,
@@ -441,43 +481,10 @@ function saveTestResult(score,total){
   date:new Date().toLocaleString('uz-UZ')
  });
 
- localStorage.setItem('attestationResults',JSON.stringify(results));
-}
-
-/* SUPABASE ULANISHI */
-
-/* Keyin haqiqiy qiymatlar bilan almashtiriladi */
-
-const SUPABASE_FUNCTION_URL="SUPABASE_FUNCTION_URL";
-const SUPABASE_PUBLISHABLE_KEY="SUPABASE_PUBLISHABLE_KEY";
-
-async function sendResultToSupabase(score,total){
-
- if(SUPABASE_FUNCTION_URL==="SUPABASE_FUNCTION_URL"){
-  console.log("Supabase manzili hali kiritilmagan");
-  return;
- }
-
- const response=await fetch(SUPABASE_FUNCTION_URL,{
-  method:"POST",
-  headers:{
-   "Content-Type":"application/json",
-   "apikey":SUPABASE_PUBLISHABLE_KEY
-  },
-  body:JSON.stringify({
-   initData:tg.initData,
-   score:score,
-   total:total
-  })
- });
-
- const result=await response.json();
-
- if(!response.ok || !result.success){
-  throw new Error(result.error||"Natijani saqlashda xato");
- }
-
- return result;
+ localStorage.setItem(
+  'attestationResults',
+  JSON.stringify(results)
+ );
 }
 
 /* TESTNI YAKUNLASH */
@@ -488,19 +495,17 @@ function finish(){
  testFinished=true;
  clearInterval(timerInterval);
 
- let score=questions.filter((q,i)=>answers[i]===q.c).length;
+ const score=questions.filter((q,i)=>answers[i]===q.c).length;
+ const total=questions.length;
+ const percentage=Math.round(score/total*100);
 
- saveTestResult(score,questions.length);
-
- sendResultToSupabase(score,questions.length)
- .then(()=>console.log("Natija serverga yuborildi"))
- .catch(error=>console.error("Supabase xatosi:",error));
+ saveTestResult(score,total);
 
  document.getElementById('result-score').textContent=
-  'To‘g‘ri javoblar: '+score+' / '+questions.length;
+  'To‘g‘ri javoblar: '+score+' / '+total;
 
  document.getElementById('result-percent').textContent=
-  'Natija: '+Math.round(score/questions.length*100)+'%';
+  'Natija: '+percentage+'%';
 
  openPage('result');
 }
@@ -510,9 +515,11 @@ function finish(){
 function showHistory(){
  openPage('history');
 
- const results=JSON.parse(localStorage.getItem('attestationResults')||'[]');
- const box=document.getElementById('history-list');
+ const results=JSON.parse(
+  localStorage.getItem('attestationResults')||'[]'
+ );
 
+ const box=document.getElementById('history-list');
  box.innerHTML='';
 
  if(results.length===0){
@@ -523,8 +530,10 @@ function showHistory(){
  results.slice().reverse().forEach(item=>{
   const div=document.createElement('div');
   div.className='card';
+
   div.textContent=
    item.date+' | '+item.score+'/'+item.total+' | '+item.percentage+'%';
+
   box.appendChild(div);
  });
 }
