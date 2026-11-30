@@ -76,11 +76,10 @@ Telegram.WebApp.expand();
   <h2>📝 ATTESTATSIYA TESTI</h2>
   <p>50 ta savol | 60 daqiqa</p>
   <div id="timer">60:00</div>
-  <div id="question"></div>
-  <div id="answers"><
-   <button onclick="previousQuestion()">Oldingi savol</button>
-<button onclick="nextQuestion()">Keyingi savol</button>
-  <p id="progress"></p>
+  <div id="question"><<div style="display:flex; justify-content:space-between; gap:10px; margin-top:15px;">
+    <button onclick="previousQuestion()">⬅ Oldingi savol</button>
+    <button onclick="nextQuestion()">Keyingi savol ➡</button>
+  </div>
 </div>
 
 <script>
