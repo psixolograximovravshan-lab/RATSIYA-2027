@@ -74,8 +74,34 @@ main{padding:10px}
 <div class="grid">
 <div class="item">
 <b>🧠 Psixologiya</b>
-<span>Mavzular va nazariy bilimlar</span>
-<button onclick="openPage('psych')">Kirish</button>
+<span>Mavzular va nazariy bilimlar</span> 
+async function sendResultToSupabase(score, total) {
+    const tg = window.Telegram.WebApp;
+
+    const response = await fetch(
+        "SUPABASE_FUNCTION_URL",
+        {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "apikey": "SUPABASE_PUBLISHABLE_KEY"
+            },
+            body: JSON.stringify({
+                initData: tg.initData,
+                score: score,
+                total: total
+            })
+        }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+        throw new Error(result.error || "Natijani saqlashda xato");
+    }
+
+    return result;
+}<button onclick="openPage('psych')">Kirish</button>
 </div>
 
 <div class="item">
@@ -518,5 +544,26 @@ function loadProfile() {
 
     return result;
 }script>
-</body>
+<div id="theory" class="panel">
+  <button class="back" onclick="home()">← Orqaga</button>
+  <h2>📚 Psixologiyadan nazariy bilimlar majmuasi</h2>
+
+  <h3>1. Umumiy psixologiya</h3>
+  <p>Psixologiya fanining predmeti, vazifalari, metodlari, psixika va ong.</p>
+
+  <h3>2. Bilish jarayonlari</h3>
+  <p>Sezgi, idrok, diqqat, xotira, tafakkur, xayol va nutq.</p>
+
+  <h3>3. Shaxs psixologiyasi</h3>
+  <p>Temperament, xarakter, qobiliyat, motivatsiya, hissiyot va iroda.</p>
+
+  <h3>4. Yosh davrlari psixologiyasi</h3>
+  <p>Go‘daklikdan yetuklik davrigacha psixik rivojlanish.</p>
+
+  <h3>5. Pedagogik psixologiya</h3>
+  <p>Ta'lim, tarbiya, pedagogik muloqot va o‘quvchi psixologiyasi.</p>
+
+  <h3>6. Psixodiagnostika</h3>
+  <p>Psixologik metodlar, testlar, validlik va ishonchlilik.</p>
+</div></body>
 </html>
