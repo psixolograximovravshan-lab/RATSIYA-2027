@@ -77,8 +77,9 @@ Telegram.WebApp.expand();
   <p>50 ta savol | 60 daqiqa</p>
   <div id="timer">60:00</div>
   <div id="question"></div>
-  <div id="answers"></div>
-  <button onclick="nextQuestion()">Keyingi savol →</button>
+  <div id="answers"><
+   <button onclick="previousQuestion()">Oldingi savol</button>
+<button onclick="nextQuestion()">Keyingi savol</button>
   <p id="progress"></p>
 </div>
 
