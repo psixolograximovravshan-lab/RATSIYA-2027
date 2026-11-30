@@ -451,7 +451,7 @@ function saveTestResult(score, total) {
     localStorage.setItem("attestationResults", JSON.stringify(results));
 }
 
-function showTestHistory() {
+function loadProfile(){
     let results = JSON.parse(localStorage.getItem("attestationResults") || "[]");
 
     let text = results.length
