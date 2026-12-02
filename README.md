@@ -174,7 +174,16 @@ h1{font-size:28px;margin:8px 0 10px}
  .test-card{padding:23px}
 }
 </style>
-</head>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "dyoogynrsdgsesavhkox";
+const SUPABASE_KEY = "sb_publishable_nEC-OJeXl7h8C_UFcbpLTg_PCx49IWA";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+</script></head>
 
 <body>
 
