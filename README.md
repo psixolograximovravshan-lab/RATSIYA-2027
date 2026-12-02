@@ -608,8 +608,9 @@ async function finishTest(){
     total: total,
     percentage: percent
    }]);
-
-  if(error) console.error("Saqlash xatosi:", error);
+if(error) alert("XATO: " + error.message);
+else alert("Natija Supabase'ga muvaffaqiyatli saqlandi!");
+   console.error("Saqlash xatosi:", error);
   else console.log("Natija Supabase'ga saqlandi!");
  } catch(e) {
   console.error("Ulanish xatosi:", e);
