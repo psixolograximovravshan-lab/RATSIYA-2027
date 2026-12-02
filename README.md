@@ -1838,7 +1838,7 @@ updateTelegramProfile();
 
   <div class="premium-info">
     <h3>💳 HUMO KARTA</h3>
-    <p id="premiumCard">KARTA RAQAMINI KIRITING</p>
+    <p id="premiumCard">9860030195708703</p>
     <button class="pay-btn" onclick="copyPremiumCard()">
       📋 Karta raqamini nusxalash
     </button>
