@@ -1858,11 +1858,11 @@ updateTelegramProfile();
 
 <script>
 const PREMIUM_CARD = "9860030195708703";
-const ADMIN_TELEGRAM = "raximovravshan";
+const ADMIN_TELEGRAM = "@raximovravshan";
 
 document.getElementById("premiumCard").textContent =
   PREMIUM_CARD === "9860030195708703"
-  ? "Karta raqamini administrator kiritsin"
+ 
   : PREMIUM_CARD.replace(/(.{4})/g, "$1 ").trim();
 
 function copyPremiumCard() {
