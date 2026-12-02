@@ -576,22 +576,44 @@ function nextQuestion(){
  }
 }
 
-function finishTest(){
+async function finishTest(){
  const total=currentTest.questions.length;
  const percent=Math.round(score/total*100);
+
  totalPoints+=score;
  localStorage.setItem("rax_points",totalPoints);
+
  if(!completed.includes(currentTest.id)){
   completed.push(currentTest.id);
   localStorage.setItem("rax_completed",JSON.stringify(completed));
  }
+
  document.getElementById("resultPercent").textContent=percent+"%";
  document.getElementById("resultTitle").textContent=
   percent>=80?"Ajoyib natija!":percent>=60?"Yaxshi natija!":"Yana mashq qiling!";
+
  document.getElementById("resultText").textContent=
   `${total} ta savoldan ${score} tasiga to‘g‘ri javob berdingiz.`;
+
  updateProfile();
  showPage("resultPage");
+
+ try {
+  const { error } = await supabaseClient
+   .from("test_results")
+   .insert([{
+    telegram_id: window.Telegram?.WebApp?.initDataUnsafe?.user?.id?.toString() || "web_user",
+    full_name: window.Telegram?.WebApp?.initDataUnsafe?.user?.first_name || "Foydalanuvchi",
+    score: score,
+    total: total,
+    percentage: percent
+   }]);
+
+  if(error) console.error("Saqlash xatosi:", error);
+  else console.log("Natija Supabase'ga saqlandi!");
+ } catch(e) {
+  console.error("Ulanish xatosi:", e);
+ }
 }
 
 function updateProfile(){
