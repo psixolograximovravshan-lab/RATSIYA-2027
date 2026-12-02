@@ -1857,16 +1857,16 @@ updateTelegramProfile();
 </div>
 
 <script>
-const PREMIUM_CARD = "KARTA_RAQAMINI_SHU_YERGA";
+const PREMIUM_CARD = "9860030195708703";
 const ADMIN_TELEGRAM = "profpsixolog";
 
 document.getElementById("premiumCard").textContent =
-  PREMIUM_CARD === "KARTA_RAQAMINI_SHU_YERGA"
+  PREMIUM_CARD === "9860030195708703"
   ? "Karta raqamini administrator kiritsin"
   : PREMIUM_CARD.replace(/(.{4})/g, "$1 ").trim();
 
 function copyPremiumCard() {
-  if (PREMIUM_CARD === "KARTA_RAQAMINI_SHU_YERGA") {
+  if (PREMIUM_CARD === "9860030195708703") {
     alert("Karta raqami hali kiritilmagan.");
     return;
   }
