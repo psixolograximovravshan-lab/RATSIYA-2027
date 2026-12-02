@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="uz">
 <head>
@@ -174,16 +173,18 @@ h1{font-size:28px;margin:8px 0 10px}
  .test-card{padding:23px}
 }
 </style>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const SUPABASE_URL = "dyoogynrsdgsesavhkox";
+const SUPABASE_URL = "https://dyoogynrsdgsesavhkox.supabase.co";
 const SUPABASE_KEY = "sb_publishable_nEC-OJeXl7h8C_UFcbpLTg_PCx49IWA";
 
 const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
 );
-</script></head>
+</script>
+</head>
 
 <body>
 
@@ -400,7 +401,7 @@ const tests=[
  id:4,
  title:"Pedagogik mahorat – 1-test",
  category:"Pedagogika",
- desc:"Pedagogik mahorat va ta’lim jarayoni bo‘yicha savollar.",
+ desc:"Pedagogik mahorat va ta’lim jarayoni bo‘yicha test savollari.",
  tag:"Pedagogik mahorat",
  questions:[
   {q:"Pedagogik mahoratning muhim tarkibiy qismi qaysi?",a:["Pedagogik texnika","Faqat tashqi ko‘rinish","Faqat ish staji","Faqat hujjatlar"],correct:0},
@@ -608,10 +609,9 @@ async function finishTest(){
     total: total,
     percentage: percent
    }]);
-if(error) alert("XATO: " + error.message);
-else alert("Natija Supabase'ga muvaffaqiyatli saqlandi!");
-   console.error("Saqlash xatosi:", error);
-  else console.log("Natija Supabase'ga saqlandi!");
+
+  if(error) alert("XATO: " + error.message);
+  else alert("Natija Supabase'ga muvaffaqiyatli saqlandi!");
  } catch(e) {
   console.error("Ulanish xatosi:", e);
  }
