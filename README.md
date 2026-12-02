@@ -1786,5 +1786,118 @@ updateTelegramProfile();
 
 </script>
 
+
+<style>
+.premium-box {
+  background: linear-gradient(145deg,#24104d,#5525a5);
+  color: white;
+  padding: 22px;
+  border-radius: 20px;
+  text-align: center;
+  margin: 15px;
+  box-shadow: 0 8px 25px #0002;
+}
+.premium-box h1 {
+  font-size: 34px;
+  margin: 12px 0;
+}
+.premium-box button {
+  width: 100%;
+  padding: 14px;
+  border: 0;
+  border-radius: 12px;
+  margin-top: 12px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.pay-btn { background: #fff; color: #5525a5; }
+.receipt-btn { background: #20c77a; color: white; }
+.premium-info {
+  background: white;
+  color: #222;
+  border-radius: 14px;
+  padding: 15px;
+  margin-top: 18px;
+}
+.premium-info input {
+  width: 100%;
+  padding: 12px;
+  box-sizing: border-box;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  margin-top: 8px;
+}
+</style>
+
+<div id="premiumPayment" class="premium-box">
+  <h2>👑 PREMIUM OBUNA</h2>
+  <p>PSIXOLOGIYA RAXIMOV</p>
+  <h1>50 000 so‘m</h1>
+  <p>30 kunlik foydalanish</p>
+
+  <div class="premium-info">
+    <h3>💳 HUMO KARTA</h3>
+    <p id="premiumCard">KARTA RAQAMINI KIRITING</p>
+    <button class="pay-btn" onclick="copyPremiumCard()">
+      📋 Karta raqamini nusxalash
+    </button>
+  </div>
+
+  <div class="premium-info">
+    <h3>📩 To‘lov chekini yuborish</h3>
+    <p>To‘lovni amalga oshirgach, chekni administratorga yuboring.</p>
+    <input id="payerName" placeholder="Ism va familiyangiz">
+    <button class="receipt-btn" onclick="sendPremiumReceipt()">
+      Chek yuborish
+    </button>
+  </div>
+
+  <p>To‘lov administrator tomonidan tekshiriladi.</p>
+</div>
+
+<script>
+const PREMIUM_CARD = "KARTA_RAQAMINI_SHU_YERGA";
+const ADMIN_TELEGRAM = "profpsixolog";
+
+document.getElementById("premiumCard").textContent =
+  PREMIUM_CARD === "KARTA_RAQAMINI_SHU_YERGA"
+  ? "Karta raqamini administrator kiritsin"
+  : PREMIUM_CARD.replace(/(.{4})/g, "$1 ").trim();
+
+function copyPremiumCard() {
+  if (PREMIUM_CARD === "KARTA_RAQAMINI_SHU_YERGA") {
+    alert("Karta raqami hali kiritilmagan.");
+    return;
+  }
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(PREMIUM_CARD)
+      .then(() => alert("Karta raqami nusxalandi."));
+  } else {
+    alert("Karta raqami: " + PREMIUM_CARD);
+  }
+}
+
+function sendPremiumReceipt() {
+  const name = document.getElementById("payerName").value.trim();
+
+  if (!name) {
+    alert("Ism va familiyangizni kiriting.");
+    return;
+  }
+
+  const message =
+    "Assalomu alaykum. Premium obuna uchun 50 000 so‘m to‘ladim.\n" +
+    "Ism: " + name +
+    "\nIltimos, obunamni tekshirib faollashtiring.";
+
+  const url =
+    "https://t.me/" + ADMIN_TELEGRAM +
+    "?text=" + encodeURIComponent(message);
+
+  window.open(url, "_blank");
+}
+</script>
 </body>
 </html>
