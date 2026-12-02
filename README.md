@@ -1858,7 +1858,7 @@ updateTelegramProfile();
 
 <script>
 const PREMIUM_CARD = "9860030195708703";
-const ADMIN_TELEGRAM = "profpsixolog";
+const ADMIN_TELEGRAM = "raximovravshan";
 
 document.getElementById("premiumCard").textContent =
   PREMIUM_CARD === "9860030195708703"
@@ -1867,7 +1867,7 @@ document.getElementById("premiumCard").textContent =
 
 function copyPremiumCard() {
   if (PREMIUM_CARD === "9860030195708703") {
-    alert("Karta raqami hali kiritilmagan.");
+ 
     return;
   }
 
