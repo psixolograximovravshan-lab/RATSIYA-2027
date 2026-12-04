@@ -930,8 +930,13 @@ const supabaseClient = window.supabase.createClient(
  <div class="panel" style="margin-top:16px">
 
   <div class="question-head">
-   <span id="questionNumber">1-savol</span>
-   <span id="questionCount">5 ta</span>
+  <div class="question-head">
+ <span id="questionNumber">1-savol</span>
+ <span id="questionCount">5 ta</span>
+ <span id="quizTimer" style="font-weight:bold;color:#e34e5b;display:none">
+  30:00
+ </span>
+</div>
   </div>
 
   <div class="progress">
@@ -1023,7 +1028,142 @@ if(window.Telegram && Telegram.WebApp){
 
 /* NAMUNAVIY TESTLAR */
 
-const tests=[
+const tests=[{
+ id:6,
+ title:"Psixologiya – murakkablashtirilgan 25 ta savol",
+ category:"Psixologiya",
+ desc:"Psixologiya tarixi, nazariyalari, sohalari va metodlari bo‘yicha murakkab test.",
+ tag:"Murakkab test",
+ time:30,
+
+ questions:[
+  {
+   q:"1. Qadimgi dunyo mutafakkirlarining ruh haqidagi qarashlarini ularga mos g‘oyalar bilan to‘g‘ri juftlang: 1) Demokrit; 2) Platon; 3) Aristotel; 4) Epikur va Lukretsiy. a) Ruhni aql (boshda), jasorat (ko‘krakda) va istak (qorinda) kabi uch qismga ajratgan; b) Ruh ham moddiy deb hisoblab, atomizm va gilozoizm g‘oyalariga tayangan; c) Ruh va tana ajralmasligini ta’kidlab, psixologiyani biologiya bilan bog‘lagan; d) Ruhni atomlardan tashkil topgan deb tushuntirgan.",
+   a:["1-d, 2-a, 3-c, 4-b","1-b, 2-d, 3-a, 4-c","1-d, 2-c, 3-a, 4-b","1-a, 2-b, 3-d, 4-c"],
+   correct:0
+  },
+  {
+   q:"2. Quyidagi ta’riflardan qaysi biri gilozoizm va dualizm tushunchalarining izohiga to‘liq mos keladi?",
+   a:["Gilozoizm — ruhning tanadan mustaqilligi; dualizm — materiyaning jonliligi.","Gilozoizm — materiyaning jonliligi; dualizm — ruh va tananing bir-biridan alohida mavjudligi.","Gilozoizm — ruhning nafas bilan bog‘liqligi; dualizm — ruh va tananing ajralmasligi.","Gilozoizm — psixikaning mexanik harakati; dualizm — bilishning sezgidan boshlanishi."],
+   correct:1
+  },
+  {
+   q:"3. O‘rta asr va yangi davr olimlarining psixologiya rivojiga qo‘shgan hissasi noto‘g‘ri ko‘rsatilgan qatorni toping.",
+   a:["René Descartes — refleks tushunchasini fanga kiritgan.","Baruch Spinoza — determinizm g‘oyasini ilgari surgan.","Thomas Hobbes — tajriba asosida bilim hosil bo‘lishini tushuntirgan.","Ivan Sechenov — psixikaning reflektor tabiatini ilmiy asoslab bergan."],
+   correct:2
+  },
+  {
+   q:"4. Ivan Sechenovning reflektor nazariyasiga ko‘ra, psixikaning asosiy mohiyati nimadan iborat?",
+   a:["Barcha psixik jarayonlar faqat irsiy omillar bilan belgilanadi.","Psixik jarayonlar reflekslar bilan bog‘liq bo‘lib, tashqi muhit ta’siriga javobdir.","Psixika — inson miyasidan mustaqil ravishda mavjud bo‘lgan ichki energiyadir.","Psixik holatlar faqat o‘z-o‘zini kuzatish orqali o‘rganiladi."],
+   correct:1
+  },
+  {
+   q:"5. Psixologiyaning mustaqil fan sifatida shakllanishida burilish yasagan voqea va uning natijasini aniqlang.",
+   a:["Aristotelning «Jon haqida» asari yozilishi — psixologiyaning falsafadan ajralib chiqishi.","1879-yilda Vilgelm Vundt tomonidan Leypsigda birinchi eksperimental laboratoriya ochilishi — fanning tajriba va kuzatishga asoslanishi.","Ivan Sechenovning reflektor nazariyasi yaratilishi — psixologiyaning tibbiyot tarkibiga kirishi.","Lewis Termanning 50 yillik tadqiqotlari — longityud metodining kashf etilishi."],
+   correct:1
+  },
+  {
+   q:"6. Nima sababdan psixologiya fanlar tizimida oraliq (integrativ) fan deb ataladi?",
+   a:["Chunki u ham kundalik, ham ilmiy bilimlarni o‘zida birlashtiradi.","Chunki u bir vaqtning o‘zida tabiiy fanlar (biologiya, fiziologiya) va gumanitar fanlar (falsafa, sotsiologiya) bilan bog‘liq.","Chunki u inson va hayvonlar psixikasini qiyosiy o‘rganadi.","Chunki uning o‘z mustaqil predmeti yo‘q, u boshqa fanlar metodlaridan foydalanadi."],
+   correct:1
+  },
+  {
+   q:"7. Psixikaning tarkibiy qismlari to‘g‘ri tasniflangan javobni belgilang.",
+   a:["Bilish jarayonlari: kayfiyat, hissiyot; psixik holatlar: sezgi, idrok; psixik xususiyatlar: tafakkur, xotira.","Bilish jarayonlari: temperament, xarakter; psixik holatlar: xayol, nutq; psixik xususiyatlar: qobiliyat, hissiyot.","Bilish jarayonlari: sezgi, idrok, xotira, tafakkur; psixik holatlar: kayfiyat, hissiyot; psixik xususiyatlar: temperament, xarakter, qobiliyat.","Bilish jarayonlari: xulq-atvor, faoliyat; psixik holatlar: refleks, ong; psixik xususiyatlar: neyron, akson."],
+   correct:2
+  },
+  {
+   q:"8. Animistik tasavvurlarga ko‘ra, qaysi hodisa ruhning tanani vaqtincha tark etishi bilan izohlangan?",
+   a:["O‘lim","Uyqu","Tush ko‘rish","Ruhiy kasallik"],
+   correct:1
+  },
+  {
+   q:"9. Psixika — miyaning faoliyati mahsuli. Fiziologik asosi: bosh miya, orqa miya va nerv tizimi. Asosiy birligi nima?",
+   a:["Refleks (shartli va shartsiz)","Neyron (dendrit va aksonlari bilan)","Sezgi va idrok organlari","Ong va tafakkur mexanizmlari"],
+   correct:1
+  },
+  {
+   q:"10. Qaysi psixologiya sohasi vaznsizlik, yolg‘izlik, ortiqcha zo‘riqish va xavf sharoitidagi psixologik holatlarni tadqiq qiladi?",
+   a:["Ekstremal psixologiya","Harbiy psixologiya","Kosmik psixologiya","Tibbiy psixologiya"],
+   correct:2
+  },
+  {
+   q:"11. Ekstremal psixologiya va kosmik psixologiyaning o‘rganish obyektidagi asosiy farq nimada?",
+   a:["Ekstremal psixologiya faqat tabiiy ofatlarni, kosmik psixologiya esa texnogen falokatlarni o‘rganadi.","Kosmik psixologiya aynan kosmos sharoitidagi o‘zgarishlarni, ekstremal psixologiya esa umumiy favqulodda va og‘ir sharoitlardagi psixik xususiyatlarni o‘rganadi.","Ekstremal psixologiya jamoaviy, kosmik psixologiya esa faqat individual psixikani o‘rganadi.","Ularning o‘rganish obyektida farq yo‘q."],
+   correct:1
+  },
+  {
+   q:"12. Tibbiy psixologiya tarkibiga kiruvchi qaysi yo‘nalish miya faoliyati bilan psixik jarayonlar o‘rtasidagi bog‘lanishni o‘rganadi?",
+   a:["Patologik psixologiya","Somatopsixologiya","Neyropsixologiya","Psixoterapiya"],
+   correct:2
+  },
+  {
+   q:"13. Yuridik psixologiyaning asosiy yo‘nalishlari qatoriga kirmaydigan tarmoqni aniqlang.",
+   a:["Kriminal psixologiya","Penitentsiar psixologiya","Sud psixologiyasi","Somatopsixologiya"],
+   correct:3
+  },
+  {
+   q:"14. Yosh psixologiyasi qamrab oladigan davrlar ketma-ketligi to‘g‘ri berilgan qatorni toping.",
+   a:["Bolalar → o‘smirlar → kattalar → gerontopsixologiya","Go‘daklik → o‘spirinlik → yetuklik → patopsixologiya","Bolalar → yoshlar → o‘rta yosh → sotsiometriya","Maktabgacha → o‘smirlar → kattalar → ekstremal davr"],
+   correct:0
+  },
+  {
+   q:"15. Differensial psixologiyada mashhur nazariyalar yaratgan olimlar va ularning yondashuvlari to‘g‘ri ko‘rsatilgan javobni toping.",
+   a:["Charles Spearman — ko‘p faktorli yondashuv; Joy Paul Guilford — umumiy va maxsus faktor nazariyasi.","Charles Spearman — umumiy va maxsus faktor nazariyasi; Joy Paul Guilford — ko‘p faktorli yondashuv.","Louis Thurstone — determinizm nazariyasi; William McDougall — reflektor nazariya.","Edward Alsworth Ross — test nazariyasi; Lewis Terman — sotsiometriya metodi."],
+   correct:1
+  },
+  {
+   q:"16. Ijtimoiy (sotsial) psixologiya sohasida muhim tadqiqotlar olib borgan olimlar kimlar?",
+   a:["Vilgelm Vundt va Ivan Sechenov","Lev Vygotsky va Sergey Rubinshteyn","William McDougall va Edward Alsworth Ross","Boris Ananyev va Boris Teplov"],
+   correct:2
+  },
+  {
+   q:"17. An’anaviy psixologiya qaysi holatni noilmiy (parapsixologik) deb hisoblaydi?",
+   a:["Guruhiy izolyatsiya va vaqt bosimi ostidagi stress","Telepatiya, ekstrasensorika va spiritizm","Kasallik va ruhiy holat o‘rtasidagi bog‘liqlik","Kompyuter va texnologiyalarning inson psixikasiga ta’siri"],
+   correct:1
+  },
+  {
+   q:"18. «Ong va faoliyat birligi» prinsipining mazmuni bo‘yicha NOTO‘G‘RI hukmni toping.",
+   a:["Ong faoliyat jarayonida shakllanadi, faoliyat esa ong orqali boshqariladi.","Insonning ichki rejasi — faoliyat, tashqi ko‘rinishi esa — ong hisoblanadi.","Lev Vygotsky: Ta’lim psixik rivojlanishni boshqaradi.","Boris Teplov: Qobiliyat faqat faoliyat jarayonida rivojlanadi."],
+   correct:1
+  },
+  {
+   q:"19. Boris Ananyev psixologik metodlarni nechta guruhga ajratgan va ular qaysilar?",
+   a:["2 guruhga: kundalik va ilmiy metodlar.","3 guruhga: tashkiliy, nazariy va amaliy metodlar.","4 guruhga: tashkiliy, empirik (amaliy), ma’lumotlarni qayta ishlash va sharhlash metodlari.","5 guruhga: kuzatish, eksperiment, test, anketa va suhbat."],
+   correct:2
+  },
+  {
+   q:"20. Tashkiliy metodlar tarkibidagi qiyoslash, longityud va kompleks metodlarining asosiy farqi nimada?",
+   a:["Qiyoslash — bir odamni uzoq yil kuzatish; longityud — turli guruhlarni taqqoslash; kompleks — faqat test o‘tkazish.","Qiyoslash — turli guruhlarni taqqoslash; longityud — bir insonni uzoq yillar davomida kuzatish; kompleks — psixologiyani boshqa fanlar bilan birga o‘rganish.","Qiyoslash — faoliyat mahsulini tahlil qilish; longityud — biografik metod; kompleks — sotsiometriya.","Ularning barchasi empirik metodlar bo‘lib, tashxis qo‘yish uchun xizmat qiladi."],
+   correct:1
+  },
+  {
+   q:"21. Amerikalik olim Lewis Termanning psixologiya tarixida rekord natija sifatida qayd etilgan tadqiqoti qaysi metodga asoslangan?",
+   a:["Qiyoslash metodi","Longityud metodi (50 yillik izlanishlar)","Kompleks metod","Sotsiometriya metodi"],
+   correct:1
+  },
+  {
+   q:"22. Empirik (amaliy) metodlar qatoriga kirmaydigan usulni belgilang.",
+   a:["Sotsiometriya va biografik metod","Faoliyat mahsulini tahlil qilish va intervyu","Longityud va kompleks metodlar","Kuzatish, eksperiment va anketa"],
+   correct:2
+  },
+  {
+   q:"23. Hayvonlar tafakkuri va inson tafakkurining tub farqi nimada namoyon bo‘ladi?",
+   a:["Hayvonlarda umuman tafakkur mavjud emas, ularda faqat shartsiz reflekslar bor.","Hayvonlarda sodda amaliy tafakkur mavjud, ular ayrim vaziyatlarni yecha oladi, lekin abstrakt fikrlay olmaydi va tajribani boshqalarga uzata olmaydi.","Inson tafakkuri faqat tushuncha bilan ishlaydi, amaliy vaziyatlarni yecha olmaydi.","Hayvonlar natijani oldindan bashorat qila oladi, lekin reja tuza olmaydi."],
+   correct:1
+  },
+  {
+   q:"24. Psixikaning eng yuqori shakli bo‘lib, faqat insonga xos. O‘zini anglash, maqsad qo‘yish, nutq va til bilan bog‘liq. Bu nima?",
+   a:["Temperament","Ong","Determinizm","Empirik metod"],
+   correct:1
+  },
+  {
+   q:"25. Psixologiya fanining shakllanish bosqichlarini xronologik ketma-ketlikda joylashtiring: 1) Tabiiy fanlar bilan boyish davri; 2) Diniy va mifologik tasavvurlar (animizm) davri; 3) Ilmiy metodlarga asoslangan mustaqil fan bosqichi; 4) Falsafa tarkibida rivojlanish bosqichi.",
+   a:["2 → 4 → 1 → 3","4 → 2 → 1 → 3","2 → 1 → 4 → 3","1 → 2 → 3 → 4"],
+   correct:0
+  }
+ ]
+},
 
 {
  id:1,
@@ -1355,7 +1495,67 @@ const tests=[
     "Faqat nutqning to‘xtashi"
    ],
    correct:0
+  }/* FAQAT 25 SAVOLLIK TEST UCHUN TAYMER */
+
+let quizTimerInterval=null;
+let remainingSeconds=0;
+
+function startQuizTimer(){
+
+ clearInterval(quizTimerInterval);
+
+ remainingSeconds=30*60;
+
+ const timer=document.getElementById("quizTimer");
+
+ timer.style.display="inline";
+ updateQuizTimer();
+
+ quizTimerInterval=setInterval(()=>{
+
+  remainingSeconds--;
+
+  updateQuizTimer();
+
+  if(remainingSeconds<=0){
+
+   clearInterval(quizTimerInterval);
+
+   alert("30 daqiqa tugadi! Test avtomatik yakunlanadi.");
+
+   finishTest();
+
   }
+
+ },1000);
+}
+
+function updateQuizTimer(){
+
+ const timer=document.getElementById("quizTimer");
+
+ const minutes=Math.floor(remainingSeconds/60);
+ const seconds=remainingSeconds%60;
+
+ timer.textContent=
+  String(minutes).padStart(2,"0")+":"+
+  String(seconds).padStart(2,"0");
+
+ if(remainingSeconds<=300){
+  timer.style.color="#e53935";
+ }else{
+  timer.style.color="#e34e5b";
+ }
+}
+
+function stopQuizTimer(){
+
+ clearInterval(quizTimerInterval);
+
+ const timer=document.getElementById("quizTimer");
+
+ timer.style.display="none";
+}
 
  ]
 }
