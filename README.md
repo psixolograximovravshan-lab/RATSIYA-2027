@@ -1722,15 +1722,21 @@ function startTest(id){
  currentTest=tests.find(t=>t.id===id);
 
  if(!currentTest)return;
+questionIndex=0;
+score=0;
+selected=null;
+answered=false;
 
- questionIndex=0;
- score=0;
- selected=null;
- answered=false;
+showPage("quizPage");
 
- showPage("quizPage");
+if(currentTest.id===6){
+ startQuizTimer();
+}else{
+ stopQuizTimer();
+}
 
- showQuestion();
+showQuestion();
+
 }
 
 /* SAVOLNI CHIQARISH */
@@ -1853,7 +1859,7 @@ function nextQuestion(){
 
 /* TEST NATIJASI */
 
-async function finishTest(){
+stopQuizTimer();async function finishTest(){
 
  const total=currentTest.questions.length;
 
