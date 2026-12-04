@@ -7,6 +7,7 @@
 <title>PSIXOLOGIYA RAXIMOV</title>
 
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 :root{
@@ -18,17 +19,8 @@
  --muted:#92939a;
  --green:#37a875;
 }
-
-*{
- box-sizing:border-box;
-}
-
-html,body{
- width:100%;
- min-height:100%;
- margin:0;
-}
-
+*{box-sizing:border-box}
+html,body{width:100%;min-height:100%;margin:0}
 body{
  background:var(--bg);
  color:var(--text);
@@ -36,662 +28,262 @@ body{
  padding-bottom:90px;
  overflow-x:hidden;
 }
-
-button,input{
- font:inherit;
-}
-
-button{
- cursor:pointer;
- border:0;
-}
-
-/* YUQORI PANEL */
+button,input{font:inherit}
+button{cursor:pointer;border:0}
 
 .top{
- background:white;
- padding:13px 16px;
- display:flex;
- align-items:center;
- gap:11px;
- position:sticky;
- top:0;
- z-index:10;
+ background:white;padding:13px 16px;
+ display:flex;align-items:center;gap:11px;
+ position:sticky;top:0;z-index:10;
  box-shadow:0 2px 8px #00000008;
 }
-
 .logo{
- width:43px;
- height:43px;
- flex-shrink:0;
- border-radius:15px;
- background:var(--light);
- color:var(--purple);
- display:grid;
- place-items:center;
- font-size:25px;
- font-weight:bold;
+ width:43px;height:43px;flex-shrink:0;
+ border-radius:15px;background:var(--light);
+ color:var(--purple);display:grid;
+ place-items:center;font-size:25px;font-weight:bold;
 }
-
-.brand{
- flex:1;
- min-width:0;
-}
-
-.brand h2{
- font-size:15px;
- margin:0 0 4px;
-}
-
-.brand p{
- font-size:11px;
- color:var(--muted);
- margin:0;
-}
-
+.brand{flex:1;min-width:0}
+.brand h2{font-size:15px;margin:0 0 4px}
+.brand p{font-size:11px;color:var(--muted);margin:0}
 .points{
- background:#fff0f5;
- color:#d84e86;
- border-radius:25px;
- padding:11px 14px;
- font-weight:bold;
- white-space:nowrap;
+ background:#fff0f5;color:#d84e86;
+ border-radius:25px;padding:11px 14px;
+ font-weight:bold;white-space:nowrap;
 }
-
-/* ASOSIY QISM */
-
 .container{
- padding:20px 16px;
- max-width:760px;
- margin:auto;
+ padding:20px 16px;max-width:760px;margin:auto;
 }
-
-h1{
- font-size:28px;
- margin:8px 0 10px;
-}
-
+h1{font-size:28px;margin:8px 0 10px}
 .subtitle{
- color:var(--muted);
- font-size:14px;
- line-height:1.6;
- margin:0 0 23px;
+ color:var(--muted);font-size:14px;
+ line-height:1.6;margin:0 0 23px;
 }
-
-.page{
- display:none;
-}
-
-.page.active{
- display:block;
-}
-
+.page{display:none}
+.page.active{display:block}
 .panel{
- background:white;
- border-radius:22px;
- padding:19px;
- margin-bottom:15px;
+ background:white;border-radius:22px;
+ padding:19px;margin-bottom:15px;
  box-shadow:0 3px 12px #00000004;
 }
-
-/* BOSH SAHIFA */
-
 .hero{
  background:linear-gradient(135deg,#6559eb,#9187ff);
- color:white;
- border-radius:25px;
- padding:24px 20px;
- margin-bottom:18px;
+ color:white;border-radius:25px;
+ padding:24px 20px;margin-bottom:18px;
 }
-
-.hero h2{
- font-size:23px;
- margin:0 0 10px;
-}
-
-.hero p{
- font-size:14px;
- line-height:1.6;
- opacity:.9;
-}
-
+.hero h2{font-size:23px;margin:0 0 10px}
+.hero p{font-size:14px;line-height:1.6;opacity:.9}
 .hero button{
- background:white;
- color:var(--purple);
- padding:13px 19px;
- border-radius:14px;
- font-weight:bold;
+ background:white;color:var(--purple);
+ padding:13px 19px;border-radius:14px;font-weight:bold;
 }
-
-/* FANLAR */
-
-.grid{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:12px;
-}
-
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .subject-card{
- background:white;
- border-radius:19px;
- padding:17px 13px;
- min-height:112px;
- text-align:left;
- color:var(--text);
+ background:white;border-radius:19px;
+ padding:17px 13px;min-height:112px;
+ text-align:left;color:var(--text);
  border:1px solid #f0f0f0;
 }
-
-.subject-card .symbol{
- font-size:25px;
- margin-bottom:12px;
-}
-
-.subject-card b{
- display:block;
- font-size:14px;
-}
-
+.subject-card .symbol{font-size:25px;margin-bottom:12px}
+.subject-card b{display:block;font-size:14px}
 .subject-card small{
- color:var(--muted);
- display:block;
- margin-top:6px;
+ color:var(--muted);display:block;margin-top:6px;
 }
-
-/* TEST BO'LIMI */
-
 .tabs{
- display:flex;
- background:#ececee;
- border-radius:30px;
- padding:5px;
- margin-bottom:20px;
- gap:4px;
+ display:flex;background:#ececee;
+ border-radius:30px;padding:5px;
+ margin-bottom:20px;gap:4px;
 }
-
 .tab{
- flex:1;
- padding:13px 5px;
- border-radius:25px;
- background:transparent;
- color:#85858a;
- font-weight:bold;
+ flex:1;padding:13px 5px;border-radius:25px;
+ background:transparent;color:#85858a;font-weight:bold;
 }
-
 .tab.active{
- background:white;
- color:#333;
+ background:white;color:#333;
  box-shadow:0 2px 5px #00000012;
 }
-
 .search{
- width:100%;
- border:2px solid #e5e5e7;
- border-radius:17px;
- padding:15px 17px;
- background:white;
- font-size:15px;
- outline:none;
- margin-bottom:17px;
+ width:100%;border:2px solid #e5e5e7;
+ border-radius:17px;padding:15px 17px;
+ background:white;font-size:15px;
+ outline:none;margin-bottom:17px;
 }
-
-.search:focus{
- border-color:#aaa2ff;
-}
-
+.search:focus{border-color:#aaa2ff}
 .categories{
- display:flex;
- gap:9px;
- overflow-x:auto;
- padding-bottom:14px;
- margin-bottom:8px;
+ display:flex;gap:9px;overflow-x:auto;
+ padding-bottom:14px;margin-bottom:8px;
  scrollbar-width:none;
 }
-
-.categories::-webkit-scrollbar{
- display:none;
-}
-
+.categories::-webkit-scrollbar{display:none}
 .chip{
- white-space:nowrap;
- padding:12px 16px;
- border-radius:28px;
- background:#efeff1;
- color:#777;
- font-weight:bold;
- font-size:13px;
+ white-space:nowrap;padding:12px 16px;
+ border-radius:28px;background:#efeff1;
+ color:#777;font-weight:bold;font-size:13px;
  flex-shrink:0;
 }
-
-.chip.active{
- background:var(--purple);
- color:white;
-}
-
-/* TEST KARTALARI */
-
+.chip.active{background:var(--purple);color:white}
 .test-card{
- background:white;
- border-radius:23px;
- padding:19px;
- margin:0 0 16px;
+ background:white;border-radius:23px;
+ padding:19px;margin:0 0 16px;
 }
-
-.tags{
- display:flex;
- gap:8px;
- flex-wrap:wrap;
- margin-bottom:14px;
-}
-
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
 .tag{
- background:#f0f0f1;
- color:#888;
- border-radius:22px;
- padding:8px 11px;
- font-size:12px;
- font-weight:bold;
+ background:#f0f0f1;color:#888;
+ border-radius:22px;padding:8px 11px;
+ font-size:12px;font-weight:bold;
 }
-
-.tag.open{
- background:#e7f6ee;
- color:#36966b;
-}
-
-.test-card h3{
- font-size:18px;
- margin:0 0 9px;
-}
-
+.tag.open{background:#e7f6ee;color:#36966b}
+.test-card h3{font-size:18px;margin:0 0 9px}
 .test-desc{
- color:#92939a;
- line-height:1.5;
- font-size:14px;
- margin:0 0 17px;
+ color:#92939a;line-height:1.5;
+ font-size:14px;margin:0 0 17px;
 }
-
 .details{
- display:flex;
- gap:13px;
- flex-wrap:wrap;
- color:#85858c;
- font-size:13px;
- margin-bottom:18px;
+ display:flex;gap:13px;flex-wrap:wrap;
+ color:#85858c;font-size:13px;margin-bottom:18px;
 }
-
 .start{
- width:100%;
- padding:15px;
- border-radius:16px;
- background:#f0f0f1;
- color:#333;
- font-weight:bold;
- font-size:16px;
+ width:100%;padding:15px;border-radius:16px;
+ background:#f0f0f1;color:#333;
+ font-weight:bold;font-size:16px;
 }
-
-.start:active{
- background:#e4e1ff;
-}
-
-/* TUGMALAR */
-
+.start:active{background:#e4e1ff}
 .primary{
- background:var(--purple);
- color:white;
- border-radius:15px;
- padding:14px 19px;
- font-weight:bold;
+ background:var(--purple);color:white;
+ border-radius:15px;padding:14px 19px;font-weight:bold;
 }
-
 .secondary{
- background:var(--light);
- color:var(--purple);
- border-radius:14px;
- padding:12px 17px;
- font-weight:bold;
+ background:var(--light);color:var(--purple);
+ border-radius:14px;padding:12px 17px;font-weight:bold;
 }
-
-.big-number{
- font-size:36px;
- font-weight:bold;
- color:var(--purple);
-}
-
-/* PASTKI MENYU */
-
+.big-number{font-size:36px;font-weight:bold;color:var(--purple)}
 .bottom{
- position:fixed;
- bottom:0;
- left:0;
- right:0;
- width:100%;
- background:white;
- display:flex;
- justify-content:space-around;
- padding:8px 3px 7px;
- z-index:20;
+ position:fixed;bottom:0;left:0;right:0;width:100%;
+ background:white;display:flex;justify-content:space-around;
+ padding:8px 3px 7px;z-index:20;
  box-shadow:0 -3px 12px #00000008;
 }
-
 .nav{
- flex:1;
- min-width:0;
- background:transparent;
- color:#999;
- display:flex;
- flex-direction:column;
- align-items:center;
- gap:4px;
- font-size:11px;
- font-weight:bold;
- padding:5px 0;
+ flex:1;min-width:0;background:transparent;color:#999;
+ display:flex;flex-direction:column;align-items:center;
+ gap:4px;font-size:11px;font-weight:bold;padding:5px 0;
 }
-
-.nav .ico{
- font-size:22px;
-}
-
-.nav.active{
- color:var(--purple);
-}
-
+.nav .ico{font-size:22px}
+.nav.active{color:var(--purple)}
 .nav.active .ico{
- background:var(--light);
- border-radius:14px;
- padding:6px 18px;
+ background:var(--light);border-radius:14px;padding:6px 18px;
 }
-
-/* TEST SAVOLLARI */
-
 .question-head{
- display:flex;
- justify-content:space-between;
- margin-bottom:17px;
- color:#777;
- font-size:14px;
+ display:flex;justify-content:space-between;
+ align-items:center;gap:8px;margin-bottom:17px;
+ color:#777;font-size:14px;
 }
-
+#quizTimer{
+ color:#e34e5b;font-weight:bold;
+ white-space:nowrap;font-size:15px;
+}
 .progress{
- height:7px;
- background:#eee;
- border-radius:10px;
- margin-bottom:24px;
+ height:7px;background:#eee;
+ border-radius:10px;margin-bottom:24px;
 }
-
 .progress-bar{
- height:7px;
- background:var(--purple);
- border-radius:10px;
- width:0%;
+ height:7px;background:var(--purple);
+ border-radius:10px;width:0%;
 }
-
 .question{
- font-size:19px;
- line-height:1.5;
- font-weight:bold;
- margin-bottom:20px;
+ font-size:19px;line-height:1.5;
+ font-weight:bold;margin-bottom:20px;
 }
-
 .option{
- display:block;
- width:100%;
- text-align:left;
- padding:15px;
- border:2px solid #eee;
- border-radius:15px;
- background:white;
- margin:10px 0;
- color:#444;
- line-height:1.5;
+ display:block;width:100%;text-align:left;
+ padding:15px;border:2px solid #eee;
+ border-radius:15px;background:white;
+ margin:10px 0;color:#444;line-height:1.5;
 }
-
-.option.selected{
- border-color:var(--purple);
- background:var(--light);
-}
-
-.option.correct{
- border-color:#36ad79;
- background:#e9f8f0;
-}
-
-.option.wrong{
- border-color:#e35d68;
- background:#fff0f1;
-}
-
+.option.selected{border-color:var(--purple);background:var(--light)}
+.option.correct{border-color:#36ad79;background:#e9f8f0}
+.option.wrong{border-color:#e35d68;background:#fff0f1}
 .feedback{
- padding:13px;
- border-radius:13px;
- margin:14px 0;
- display:none;
- line-height:1.5;
+ padding:13px;border-radius:13px;
+ margin:14px 0;display:none;line-height:1.5;
 }
-
-.feedback.show{
- display:block;
-}
-
-.empty{
- text-align:center;
- color:#999;
- padding:35px 10px;
-}
-
+.feedback.show{display:block}
+.empty{text-align:center;color:#999;padding:35px 10px}
 .stat-row{
- display:flex;
- justify-content:space-between;
- padding:12px 0;
- border-bottom:1px solid #eee;
+ display:flex;justify-content:space-between;
+ padding:12px 0;border-bottom:1px solid #eee;
 }
-
-/* KOMPYUTER */
 
 @media(min-width:650px){
- .container{
-  padding-top:28px;
- }
-
- .test-card{
-  padding:23px;
- }
+ .container{padding-top:28px}
+ .test-card{padding:23px}
 }
-
-/* TELEFON EKRANIGA MOSLASH */
-
 @media(max-width:600px){
-
- body{
-  padding-bottom:85px;
-  overflow-x:hidden;
- }
-
- .top{
-  padding:10px 11px;
-  gap:8px;
- }
-
- .logo{
-  width:38px;
-  height:38px;
-  font-size:22px;
-  border-radius:12px;
- }
-
- .brand h2{
-  font-size:13px;
- }
-
- .brand p{
-  font-size:10px;
- }
-
- .points{
-  padding:9px 11px;
-  font-size:13px;
- }
-
- .container{
-  width:100%;
-  padding:14px 12px;
- }
-
- h1{
-  font-size:23px;
- }
-
- .subtitle{
-  font-size:13px;
-  margin-bottom:17px;
- }
-
- .hero{
-  padding:19px 15px;
-  border-radius:20px;
- }
-
- .hero h2{
-  font-size:20px;
- }
-
- .hero p{
-  font-size:13px;
- }
-
- .hero button{
-  padding:12px 15px;
-  font-size:13px;
- }
-
- .grid{
-  grid-template-columns:1fr 1fr;
-  gap:8px;
- }
-
- .subject-card{
-  padding:13px 10px;
-  min-height:100px;
-  border-radius:15px;
- }
-
- .subject-card .symbol{
-  font-size:22px;
-  margin-bottom:8px;
- }
-
- .subject-card b{
-  font-size:13px;
- }
-
- .subject-card small{
-  font-size:11px;
- }
-
- .panel{
-  padding:14px;
-  border-radius:17px;
- }
-
- .tabs{
-  gap:3px;
-  margin-bottom:15px;
- }
-
- .tab{
-  padding:11px 3px;
-  font-size:12px;
- }
-
- .search{
-  padding:13px;
-  font-size:14px;
- }
-
- .categories{
-  gap:7px;
- }
-
- .chip{
-  padding:10px 13px;
-  font-size:12px;
- }
-
- .test-card{
-  padding:15px;
-  border-radius:17px;
- }
-
- .test-card h3{
-  font-size:16px;
- }
-
- .test-desc{
-  font-size:13px;
- }
-
- .details{
-  font-size:12px;
-  gap:9px;
- }
-
- .start{
-  padding:13px;
-  font-size:14px;
- }
-
- .bottom{
-  padding:6px 2px calc(6px + env(safe-area-inset-bottom));
- }
-
- .nav{
-  min-width:0;
-  padding:4px 0;
-  font-size:10px;
-  gap:3px;
- }
-
- .nav .ico{
-  font-size:19px;
- }
-
- .nav.active .ico{
-  padding:5px 8px;
- }
-
- .question{
-  font-size:17px;
- }
-
- .option{
-  padding:12px;
-  font-size:14px;
-  margin:8px 0;
- }
-
- .question-head{
-  font-size:12px;
- }
-
- .big-number{
-  font-size:30px;
- }
-
- .primary{
-  padding:13px 15px;
-  font-size:14px;
- }
-
- .secondary{
-  padding:11px 13px;
-  font-size:13px;
- }
-
- .stat-row{
-  font-size:13px;
- }
+ body{padding-bottom:85px;overflow-x:hidden}
+ .top{padding:10px 11px;gap:8px}
+ .logo{width:38px;height:38px;font-size:22px;border-radius:12px}
+ .brand h2{font-size:13px}
+ .brand p{font-size:10px}
+ .points{padding:9px 11px;font-size:13px}
+ .container{width:100%;padding:14px 12px}
+ h1{font-size:23px}
+ .subtitle{font-size:13px;margin-bottom:17px}
+ .hero{padding:19px 15px;border-radius:20px}
+ .hero h2{font-size:20px}
+ .hero p{font-size:13px}
+ .hero button{padding:12px 15px;font-size:13px}
+ .grid{grid-template-columns:1fr 1fr;gap:8px}
+ .subject-card{padding:13px 10px;min-height:100px;border-radius:15px}
+ .subject-card .symbol{font-size:22px;margin-bottom:8px}
+ .subject-card b{font-size:13px}
+ .subject-card small{font-size:11px}
+ .panel{padding:14px;border-radius:17px}
+ .tabs{gap:3px;margin-bottom:15px}
+ .tab{padding:11px 3px;font-size:12px}
+ .search{padding:13px;font-size:14px}
+ .categories{gap:7px}
+ .chip{padding:10px 13px;font-size:12px}
+ .test-card{padding:15px;border-radius:17px}
+ .test-card h3{font-size:16px}
+ .test-desc{font-size:13px}
+ .details{font-size:12px;gap:9px}
+ .start{padding:13px;font-size:14px}
+ .bottom{padding:6px 2px calc(6px + env(safe-area-inset-bottom))}
+ .nav{min-width:0;padding:4px 0;font-size:10px;gap:3px}
+ .nav .ico{font-size:19px}
+ .nav.active .ico{padding:5px 8px}
+ .question{font-size:17px}
+ .option{padding:12px;font-size:14px;margin:8px 0}
+ .question-head{font-size:12px}
+ #quizTimer{font-size:14px}
+ .big-number{font-size:30px}
+ .primary{padding:13px 15px;font-size:14px}
+ .secondary{padding:11px 13px;font-size:13px}
+ .stat-row{font-size:13px}
+}
+.premium-box{
+ background:linear-gradient(145deg,#24104d,#5525a5);
+ color:white;padding:22px;border-radius:20px;
+ text-align:center;margin:15px;
+ box-shadow:0 8px 25px #0002;
+}
+.premium-box h1{font-size:34px;margin:12px 0}
+.premium-box button{
+ width:100%;padding:14px;border:0;
+ border-radius:12px;margin-top:12px;
+ font-size:16px;font-weight:bold;cursor:pointer;
+}
+.pay-btn{background:#fff;color:#5525a5}
+.receipt-btn{background:#20c77a;color:white}
+.premium-info{
+ background:white;color:#222;border-radius:14px;
+ padding:15px;margin-top:18px;
+}
+.premium-info input{
+ width:100%;padding:12px;box-sizing:border-box;
+ border:1px solid #ddd;border-radius:10px;margin-top:8px;
 }
 </style>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
 const SUPABASE_URL = "https://dyoogynrsdgsesavhkox.supabase.co";
@@ -708,235 +300,123 @@ const supabaseClient = window.supabase.createClient(
 
 <header class="top">
  <div class="logo">✿</div>
-
  <div class="brand">
   <h2>PSIXOLOGIYA RAXIMOV</h2>
   <p>Bilim • Tajriba • Natija</p>
  </div>
-
  <div class="points">✿ <span id="points">0</span></div>
 </header>
 
 <main class="container">
 
-<!-- BOSH SAHIFA -->
-
 <section id="homePage" class="page active">
-
  <div class="hero">
   <h2>Assalomu alaykum!</h2>
-
   <p>
    PSIXOLOGIYA RAXIMOV platformasiga xush kelibsiz.
    Bilimingizni sinang va attestatsiyaga puxta tayyorlaning.
   </p>
-
-  <button onclick="showPage('testsPage',1)">
-   Test ishlash →
-  </button>
+  <button onclick="showPage('testsPage',1)">Test ishlash →</button>
  </div>
 
  <h2>O‘quv bo‘limlari</h2>
  <p class="subtitle">Kerakli yo‘nalishni tanlang.</p>
 
  <div class="grid">
-
   <button class="subject-card" onclick="openCategory('Psixologiya')">
    <div class="symbol">🧠</div>
    <b>Psixologiya</b>
    <small>Fan materiallari va testlar</small>
   </button>
-
   <button class="subject-card" onclick="openCategory('Pedagogika')">
    <div class="symbol">📚</div>
    <b>Pedagogika</b>
    <small>Pedagogik bilimlar</small>
   </button>
-
   <button class="subject-card" onclick="openCategory('Kasb standarti')">
    <div class="symbol">📋</div>
    <b>Kasbiy standart</b>
    <small>Kasbiy talablar</small>
   </button>
-
   <button class="subject-card" onclick="showPage('testsPage',1)">
    <div class="symbol">📝</div>
    <b>Attestatsiya testlari</b>
    <small>Bilimingizni tekshiring</small>
   </button>
-
  </div>
 
  <div class="panel" style="margin-top:18px">
   <h3>📊 Mening ko‘rsatkichlarim</h3>
-
-  <div class="stat-row">
-   <span>Ishlangan testlar</span>
-   <b id="homeCompleted">0</b>
-  </div>
-
-  <div class="stat-row">
-   <span>To‘plangan ball</span>
-   <b id="homePoints">0</b>
-  </div>
-
-  <div class="stat-row">
-   <span>Jami testlar</span>
-   <b id="homeTests">0</b>
-  </div>
+  <div class="stat-row"><span>Ishlangan testlar</span><b id="homeCompleted">0</b></div>
+  <div class="stat-row"><span>To‘plangan ball</span><b id="homePoints">0</b></div>
+  <div class="stat-row"><span>Jami testlar</span><b id="homeTests">0</b></div>
  </div>
-
 </section>
 
-<!-- TESTLAR -->
-
 <section id="testsPage" class="page">
-
  <h1>Testlar</h1>
-
- <p class="subtitle">
-  Fan bo‘yicha saralang yoki test nomidan qidiring.
- </p>
+ <p class="subtitle">Fan bo‘yicha saralang yoki test nomidan qidiring.</p>
 
  <div class="tabs">
-
-  <button class="tab active" id="allTab" onclick="setTab('all')">
-   Barchasi
-  </button>
-
+  <button class="tab active" id="allTab" onclick="setTab('all')">Barchasi</button>
   <button class="tab" id="mineTab" onclick="setTab('mine')">
    Mening testlarim <span id="mineCount">0</span>
   </button>
-
  </div>
 
- <input
-  class="search"
-  id="search"
+ <input class="search" id="search"
   placeholder="⌕ Test nomi bo‘yicha qidirish..."
-  oninput="renderTests()"
- >
+  oninput="renderTests()">
 
  <div class="categories">
-
-  <button class="chip active" onclick="setCategory('Barchasi',this)">
-   Barchasi
-  </button>
-
-  <button class="chip" onclick="setCategory('Psixologiya',this)">
-   Psixologiya
-  </button>
-
-  <button class="chip" onclick="setCategory('Pedagogika',this)">
-   Pedagogika
-  </button>
-
-  <button class="chip" onclick="setCategory('Kasb standarti',this)">
-   Kasb standarti
-  </button>
-
+  <button class="chip active" onclick="setCategory('Barchasi',this)">Barchasi</button>
+  <button class="chip" onclick="setCategory('Psixologiya',this)">Psixologiya</button>
+  <button class="chip" onclick="setCategory('Pedagogika',this)">Pedagogika</button>
+  <button class="chip" onclick="setCategory('Kasb standarti',this)">Kasb standarti</button>
  </div>
 
  <div id="testList"></div>
-
 </section>
-
-<!-- MAVSUM -->
 
 <section id="seasonPage" class="page">
-
  <h1>Mavsum</h1>
-
- <p class="subtitle">
-  Attestatsiya mavsumlariga oid materiallar.
- </p>
-
+ <p class="subtitle">Attestatsiya mavsumlariga oid materiallar.</p>
  <div class="panel">
   <div class="big-number">2026–2027</div>
-
   <h3>O‘quv yili</h3>
-
-  <p class="subtitle">
-   Mavsumga oid testlar va tayyorgarlik materiallari
-   shu bo‘limda joylashtiriladi.
-  </p>
+  <p class="subtitle">Mavsumga oid testlar va tayyorgarlik materiallari shu bo‘limda joylashtiriladi.</p>
  </div>
-
 </section>
-
-<!-- REYTING -->
 
 <section id="ratingPage" class="page">
-
  <h1>Reyting</h1>
-
- <p class="subtitle">
-  Sizning test natijalaringiz.
- </p>
-
+ <p class="subtitle">Sizning test natijalaringiz.</p>
  <div class="panel">
-
   <div class="big-number" id="ratingScore">0</div>
-
   <p>Jami to‘plangan ball</p>
-
-  <div class="stat-row">
-   <span>Ishlangan testlar</span>
-   <b id="ratingTests">0</b>
-  </div>
-
+  <div class="stat-row"><span>Ishlangan testlar</span><b id="ratingTests">0</b></div>
  </div>
-
 </section>
-
-<!-- PROFIL -->
 
 <section id="profilePage" class="page">
-
  <h1>Mening profilim</h1>
-
  <div class="panel">
-
   <div class="logo">👤</div>
-
   <h3 id="profileName">Foydalanuvchi</h3>
-
-  <p class="subtitle">
-   PSIXOLOGIYA RAXIMOV ishtirokchisi
-  </p>
-
-  <div class="stat-row">
-   <span>Ishlangan testlar</span>
-   <b id="profileTests">0</b>
-  </div>
-
-  <div class="stat-row">
-   <span>To‘plangan ball</span>
-   <b id="profilePoints">0</b>
-  </div>
-
+  <p class="subtitle">PSIXOLOGIYA RAXIMOV ishtirokchisi</p>
+  <div class="stat-row"><span>Ishlangan testlar</span><b id="profileTests">0</b></div>
+  <div class="stat-row"><span>To‘plangan ball</span><b id="profilePoints">0</b></div>
  </div>
-
 </section>
 
-<!-- TEST ISHLASH -->
-
 <section id="quizPage" class="page">
-
- <button class="secondary" onclick="showPage('testsPage',1)">
-  ← Testlarga qaytish
- </button>
+ <button class="secondary" onclick="showPage('testsPage',1)">← Testlarga qaytish</button>
 
  <div class="panel" style="margin-top:16px">
-
   <div class="question-head">
-  <div class="question-head">
- <span id="questionNumber">1-savol</span>
- <span id="questionCount">5 ta</span>
- <span id="quizTimer" style="font-weight:bold;color:#e34e5b;display:none">
-  30:00
- </span>
-</div>
+   <span id="questionNumber">1-savol</span>
+   <span id="questionCount">5 ta</span>
+   <span id="quizTimer" style="display:none">30:00</span>
   </div>
 
   <div class="progress">
@@ -944,98 +424,51 @@ const supabaseClient = window.supabase.createClient(
   </div>
 
   <div class="question" id="questionText"></div>
-
   <div id="options"></div>
-
   <div class="feedback" id="feedback"></div>
 
-  <button
-   class="primary"
-   style="width:100%;margin-top:12px"
-   id="nextBtn"
-   onclick="nextQuestion()"
-  >
-   Javobni tasdiqlash
-  </button>
-
+  <button class="primary" style="width:100%;margin-top:12px"
+   id="nextBtn" onclick="nextQuestion()">Javobni tasdiqlash</button>
  </div>
-
 </section>
 
-<!-- NATIJA -->
-
 <section id="resultPage" class="page">
-
  <h1>Test natijasi</h1>
-
  <div class="panel" style="text-align:center">
-
   <div class="big-number" id="resultPercent">0%</div>
-
   <h3 id="resultTitle">Test yakunlandi!</h3>
-
   <p id="resultText" class="subtitle"></p>
-
-  <button class="primary" onclick="showPage('testsPage',1)">
-   Yana test ishlash
-  </button>
-
+  <button class="primary" onclick="showPage('testsPage',1)">Yana test ishlash</button>
  </div>
-
 </section>
 
 </main>
 
-<!-- PASTKI MENYU -->
-
 <nav class="bottom">
-
- <button class="nav active" onclick="showPage('homePage',0)">
-  <span class="ico">⌂</span>
-  Bosh
- </button>
-
- <button class="nav" onclick="showPage('testsPage',1)">
-  <span class="ico">▤</span>
-  Testlar
- </button>
-
- <button class="nav" onclick="showPage('seasonPage',2)">
-  <span class="ico">♙</span>
-  Mavsum
- </button>
-
- <button class="nav" onclick="showPage('ratingPage',3)">
-  <span class="ico">🏆</span>
-  Reyting
- </button>
-
- <button class="nav" onclick="showPage('profilePage',4)">
-  <span class="ico">PR</span>
-  Profil
- </button>
-
+ <button class="nav active" onclick="showPage('homePage',0)"><span class="ico">⌂</span>Bosh</button>
+ <button class="nav" onclick="showPage('testsPage',1)"><span class="ico">▤</span>Testlar</button>
+ <button class="nav" onclick="showPage('seasonPage',2)"><span class="ico">♙</span>Mavsum</button>
+ <button class="nav" onclick="showPage('ratingPage',3)"><span class="ico">🏆</span>Reyting</button>
+ <button class="nav" onclick="showPage('profilePage',4)"><span class="ico">PR</span>Profil</button>
 </nav>
 
 <script>
-
 /* TELEGRAM */
-
 if(window.Telegram && Telegram.WebApp){
  Telegram.WebApp.ready();
  Telegram.WebApp.expand();
 }
 
-/* NAMUNAVIY TESTLAR */
+/* TESTLAR */
+const tests=[
 
-const tests=[{
+{
  id:6,
  title:"Psixologiya – murakkablashtirilgan 25 ta savol",
  category:"Psixologiya",
  desc:"Psixologiya tarixi, nazariyalari, sohalari va metodlari bo‘yicha murakkab test.",
  tag:"Murakkab test",
  time:30,
-
  questions:[
   {
    q:"1. Qadimgi dunyo mutafakkirlarining ruh haqidagi qarashlarini ularga mos g‘oyalar bilan to‘g‘ri juftlang: 1) Demokrit; 2) Platon; 3) Aristotel; 4) Epikur va Lukretsiy. a) Ruhni aql (boshda), jasorat (ko‘krakda) va istak (qorinda) kabi uch qismga ajratgan; b) Ruh ham moddiy deb hisoblab, atomizm va gilozoizm g‘oyalariga tayangan; c) Ruh va tana ajralmasligini ta’kidlab, psixologiyani biologiya bilan bog‘lagan; d) Ruhni atomlardan tashkil topgan deb tushuntirgan.",
@@ -1171,64 +604,12 @@ const tests=[{
  category:"Psixologiya",
  desc:"Umumiy psixologiya bo‘yicha nazorat testi.",
  tag:"Psixologiya",
-
  questions:[
-
-  {
-   q:"Psixologiya fanining o‘rganish predmeti nima?",
-   a:[
-    "Ruhiy hodisalar va qonuniyatlar",
-    "Faqat tana tuzilishi",
-    "Faqat ijtimoiy guruhlar",
-    "Faqat nutq tovushlari"
-   ],
-   correct:0
-  },
-
-  {
-   q:"Sezgi deb nimaga aytiladi?",
-   a:[
-    "Narsa va hodisalarning ayrim xususiyatlarini aks ettirishga",
-    "Voqealarni eslab qolishga",
-    "Mantiqiy xulosa chiqarishga",
-    "Maqsad qo‘yishga"
-   ],
-   correct:0
-  },
-
-  {
-   q:"Xotira jarayonlariga qaysilar kiradi?",
-   a:[
-    "Sezish va idrok",
-    "Esda olib qolish, saqlash, esga tushirish va unutish",
-    "Faqat diqqat",
-    "Faqat tafakkur"
-   ],
-   correct:1
-  },
-
-  {
-   q:"Diqqatning asosiy vazifasi nima?",
-   a:[
-    "Faoliyatni muayyan obyektga yo‘naltirish va jamlash",
-    "Axborotni unutish",
-    "Harakatni to‘xtatish",
-    "Faqat his qilish"
-   ],
-   correct:0
-  },
-
-  {
-   q:"Tafakkur qanday jarayon?",
-   a:[
-    "Voqelikni umumlashgan va bilvosita aks ettirish",
-    "Faqat tovushni eshitish",
-    "Faqat rangni ko‘rish",
-    "Faqat his-tuyg‘u"
-   ],
-   correct:0
-  }
-
+  {q:"Psixologiya fanining o‘rganish predmeti nima?",a:["Ruhiy hodisalar va qonuniyatlar","Faqat tana tuzilishi","Faqat ijtimoiy guruhlar","Faqat nutq tovushlari"],correct:0},
+  {q:"Sezgi deb nimaga aytiladi?",a:["Narsa va hodisalarning ayrim xususiyatlarini aks ettirishga","Voqealarni eslab qolishga","Mantiqiy xulosa chiqarishga","Maqsad qo‘yishga"],correct:0},
+  {q:"Xotira jarayonlariga qaysilar kiradi?",a:["Sezish va idrok","Esda olib qolish, saqlash, esga tushirish va unutish","Faqat diqqat","Faqat tafakkur"],correct:1},
+  {q:"Diqqatning asosiy vazifasi nima?",a:["Faoliyatni muayyan obyektga yo‘naltirish va jamlash","Axborotni unutish","Harakatni to‘xtatish","Faqat his qilish"],correct:0},
+  {q:"Tafakkur qanday jarayon?",a:["Voqelikni umumlashgan va bilvosita aks ettirish","Faqat tovushni eshitish","Faqat rangni ko‘rish","Faqat his-tuyg‘u"],correct:0}
  ]
 },
 
@@ -1238,64 +619,12 @@ const tests=[{
  category:"Pedagogika",
  desc:"Blum taksonomiyasi va ta’lim maqsadlari bo‘yicha test.",
  tag:"Blum taksonomiyasi",
-
  questions:[
-
-  {
-   q:"Blum taksonomiyasi nimani tizimlashtirishga xizmat qiladi?",
-   a:[
-    "Ta’lim maqsadlarini",
-    "Faqat baholarni",
-    "Dars jadvalini",
-    "Sinf tarkibini"
-   ],
-   correct:0
-  },
-
-  {
-   q:"Ma’lumotni eslab qolish qaysi bosqichga tegishli?",
-   a:[
-    "Yaratish",
-    "Bilish",
-    "Tahlil",
-    "Baholash"
-   ],
-   correct:1
-  },
-
-  {
-   q:"O‘rganilgan bilimni yangi vaziyatda ishlatish nima?",
-   a:[
-    "Bilish",
-    "Tushunish",
-    "Qo‘llash",
-    "Baholash"
-   ],
-   correct:2
-  },
-
-  {
-   q:"Muammoni qismlarga ajratib o‘rganish qaysi bosqich?",
-   a:[
-    "Tahlil",
-    "Bilish",
-    "Yodlash",
-    "Tushunish"
-   ],
-   correct:0
-  },
-
-  {
-   q:"Yangi g‘oyalar asosida mahsulot yaratish qaysi bosqich?",
-   a:[
-    "Bilish",
-    "Tushunish",
-    "Qo‘llash",
-    "Yaratish"
-   ],
-   correct:3
-  }
-
+  {q:"Blum taksonomiyasi nimani tizimlashtirishga xizmat qiladi?",a:["Ta’lim maqsadlarini","Faqat baholarni","Dars jadvalini","Sinf tarkibini"],correct:0},
+  {q:"Ma’lumotni eslab qolish qaysi bosqichga tegishli?",a:["Yaratish","Bilish","Tahlil","Baholash"],correct:1},
+  {q:"O‘rganilgan bilimni yangi vaziyatda ishlatish nima?",a:["Bilish","Tushunish","Qo‘llash","Baholash"],correct:2},
+  {q:"Muammoni qismlarga ajratib o‘rganish qaysi bosqich?",a:["Tahlil","Bilish","Yodlash","Tushunish"],correct:0},
+  {q:"Yangi g‘oyalar asosida mahsulot yaratish qaysi bosqich?",a:["Bilish","Tushunish","Qo‘llash","Yaratish"],correct:3}
  ]
 },
 
@@ -1305,64 +634,12 @@ const tests=[{
  category:"Kasb standarti",
  desc:"Pedagogning kasbiy faoliyati va kompetensiyalari.",
  tag:"Kasbiy standart",
-
  questions:[
-
-  {
-   q:"Kasbiy standartning asosiy vazifasi nima?",
-   a:[
-    "Kasbiy faoliyatga qo‘yiladigan talablarni belgilash",
-    "Faqat ish vaqtini belgilash",
-    "Faqat ta’tilni belgilash",
-    "O‘quvchilar sonini belgilash"
-   ],
-   correct:0
-  },
-
-  {
-   q:"Pedagogik faoliyatni rejalashtirishda avvalo nima aniqlanadi?",
-   a:[
-    "Xona rangi",
-    "Maqsad va kutilayotgan natija",
-    "Tanaffus vaqti",
-    "O‘quvchi kiyimi"
-   ],
-   correct:1
-  },
-
-  {
-   q:"Kasbiy kompetensiya nimani anglatadi?",
-   a:[
-    "Faqat nazariy bilimni",
-    "Bilim, ko‘nikma va malakani faoliyatda qo‘llashni",
-    "Faqat ish stajini",
-    "Faqat hujjat yuritishni"
-   ],
-   correct:1
-  },
-
-  {
-   q:"Pedagog faoliyatini tahlil qilishdan maqsad nima?",
-   a:[
-    "Kamchilikni yashirish",
-    "Faoliyatni takomillashtirish",
-    "Darsni bekor qilish",
-    "Bahoni oshirish"
-   ],
-   correct:1
-  },
-
-  {
-   q:"Kasbiy rivojlanishning muhim yo‘li qaysi?",
-   a:[
-    "O‘z ustida muntazam ishlash",
-    "Yangiliklardan voz kechish",
-    "Tahlil qilmaslik",
-    "Faqat eski usulda ishlash"
-   ],
-   correct:0
-  }
-
+  {q:"Kasbiy standartning asosiy vazifasi nima?",a:["Kasbiy faoliyatga qo‘yiladigan talablarni belgilash","Faqat ish vaqtini belgilash","Faqat ta’tilni belgilash","O‘quvchilar sonini belgilash"],correct:0},
+  {q:"Pedagogik faoliyatni rejalashtirishda avvalo nima aniqlanadi?",a:["Xona rangi","Maqsad va kutilayotgan natija","Tanaffus vaqti","O‘quvchi kiyimi"],correct:1},
+  {q:"Kasbiy kompetensiya nimani anglatadi?",a:["Faqat nazariy bilimni","Bilim, ko‘nikma va malakani faoliyatda qo‘llashni","Faqat ish stajini","Faqat hujjat yuritishni"],correct:1},
+  {q:"Pedagog faoliyatini tahlil qilishdan maqsad nima?",a:["Kamchilikni yashirish","Faoliyatni takomillashtirish","Darsni bekor qilish","Bahoni oshirish"],correct:1},
+  {q:"Kasbiy rivojlanishning muhim yo‘li qaysi?",a:["O‘z ustida muntazam ishlash","Yangiliklardan voz kechish","Tahlil qilmaslik","Faqat eski usulda ishlash"],correct:0}
  ]
 },
 
@@ -1372,64 +649,12 @@ const tests=[{
  category:"Pedagogika",
  desc:"Pedagogik mahorat va ta’lim jarayoni bo‘yicha savollar.",
  tag:"Pedagogik mahorat",
-
  questions:[
-
-  {
-   q:"Pedagogik mahoratning muhim tarkibiy qismi qaysi?",
-   a:[
-    "Pedagogik texnika",
-    "Faqat tashqi ko‘rinish",
-    "Faqat ish staji",
-    "Faqat hujjatlar"
-   ],
-   correct:0
-  },
-
-  {
-   q:"Pedagogik muloqotning asosiy maqsadi nima?",
-   a:[
-    "Ta’lim-tarbiya jarayonini samarali tashkil etish",
-    "O‘quvchini jazolash",
-    "Faqat nazorat qilish",
-    "Faqat buyruq berish"
-   ],
-   correct:0
-  },
-
-  {
-   q:"Refleksiya nima?",
-   a:[
-    "O‘z faoliyatini tahlil qilish",
-    "Boshqalarni ayblash",
-    "Ma’lumotni yodlash",
-    "Faqat kuzatish"
-   ],
-   correct:0
-  },
-
-  {
-   q:"Individual yondashuv nimani nazarda tutadi?",
-   a:[
-    "O‘quvchi xususiyatlarini hisobga olish",
-    "Hamma bilan bir xil usulda ishlash",
-    "Faqat kuchli o‘quvchilarni tanlash",
-    "Faqat baholash"
-   ],
-   correct:0
-  },
-
-  {
-   q:"Pedagogik takt nima?",
-   a:[
-    "Muloqotda me’yor va odobni saqlash",
-    "Qattiq gapirish",
-    "Faqat buyruq berish",
-    "Darsni tez tugatish"
-   ],
-   correct:0
-  }
-
+  {q:"Pedagogik mahoratning muhim tarkibiy qismi qaysi?",a:["Pedagogik texnika","Faqat tashqi ko‘rinish","Faqat ish staji","Faqat hujjatlar"],correct:0},
+  {q:"Pedagogik muloqotning asosiy maqsadi nima?",a:["Ta’lim-tarbiya jarayonini samarali tashkil etish","O‘quvchini jazolash","Faqat nazorat qilish","Faqat buyruq berish"],correct:0},
+  {q:"Refleksiya nima?",a:["O‘z faoliyatini tahlil qilish","Boshqalarni ayblash","Ma’lumotni yodlash","Faqat kuzatish"],correct:0},
+  {q:"Individual yondashuv nimani nazarda tutadi?",a:["O‘quvchi xususiyatlarini hisobga olish","Hamma bilan bir xil usulda ishlash","Faqat kuchli o‘quvchilarni tanlash","Faqat baholash"],correct:0},
+  {q:"Pedagogik takt nima?",a:["Muloqotda me’yor va odobni saqlash","Qattiq gapirish","Faqat buyruq berish","Darsni tez tugatish"],correct:0}
  ]
 },
 
@@ -1439,131 +664,17 @@ const tests=[{
  category:"Psixologiya",
  desc:"O‘smirlik davrining psixologik xususiyatlari.",
  tag:"Yosh davrlari psixologiyasi",
-
  questions:[
-
-  {
-   q:"O‘smirlik davrida yetakchi ehtiyojlardan biri qaysi?",
-   a:[
-    "Mustaqillikka intilish",
-    "Faqat o‘yinga ehtiyoj",
-    "Faqat uyqu",
-    "Faqat ovqatlanish"
-   ],
-   correct:0
-  },
-
-  {
-   q:"O‘smirning tengdoshlar bilan muloqoti nima uchun muhim?",
-   a:[
-    "Ijtimoiy tajriba va o‘zini anglash uchun",
-    "Faqat vaqt o‘tkazish uchun",
-    "Faqat baho olish uchun",
-    "Faqat dam olish uchun"
-   ],
-   correct:0
-  },
-
-  {
-   q:"O‘smirlik davrida o‘zini anglash qanday jarayon?",
-   a:[
-    "O‘z xususiyatlari va imkoniyatlarini tushunish",
-    "Faqat boshqalarni kuzatish",
-    "Faqat taqlid qilish",
-    "Faqat yodlash"
-   ],
-   correct:0
-  },
-
-  {
-   q:"O‘smir bilan ishlashda qaysi yondashuv maqsadga muvofiq?",
-   a:[
-    "Hurmat va hamkorlikka asoslangan yondashuv",
-    "Faqat jazolash",
-    "Kamsitish",
-    "E’tiborsizlik"
-   ],
-   correct:0
-  },
-
-  {
-   q:"O‘smirlik davrida hissiy o‘zgarishlar qanday namoyon bo‘lishi mumkin?",
-   a:[
-    "Kayfiyatning o‘zgaruvchanligi",
-    "Hissiyotlarning butunlay yo‘qolishi",
-    "Faqat xotiraning yo‘qolishi",
-    "Faqat nutqning to‘xtashi"
-   ],
-   correct:0
-  }/* FAQAT 25 SAVOLLIK TEST UCHUN TAYMER */
-
-let quizTimerInterval=null;
-let remainingSeconds=0;
-
-function startQuizTimer(){
-
- clearInterval(quizTimerInterval);
-
- remainingSeconds=30*60;
-
- const timer=document.getElementById("quizTimer");
-
- timer.style.display="inline";
- updateQuizTimer();
-
- quizTimerInterval=setInterval(()=>{
-
-  remainingSeconds--;
-
-  updateQuizTimer();
-
-  if(remainingSeconds<=0){
-
-   clearInterval(quizTimerInterval);
-
-   alert("30 daqiqa tugadi! Test avtomatik yakunlanadi.");
-
-   finishTest();
-
-  }
-
- },1000);
-}
-
-function updateQuizTimer(){
-
- const timer=document.getElementById("quizTimer");
-
- const minutes=Math.floor(remainingSeconds/60);
- const seconds=remainingSeconds%60;
-
- timer.textContent=
-  String(minutes).padStart(2,"0")+":"+
-  String(seconds).padStart(2,"0");
-
- if(remainingSeconds<=300){
-  timer.style.color="#e53935";
- }else{
-  timer.style.color="#e34e5b";
- }
-}
-
-function stopQuizTimer(){
-
- clearInterval(quizTimerInterval);
-
- const timer=document.getElementById("quizTimer");
-
- timer.style.display="none";
-}
-
+  {q:"O‘smirlik davrida yetakchi ehtiyojlardan biri qaysi?",a:["Mustaqillikka intilish","Faqat o‘yinga ehtiyoj","Faqat uyqu","Faqat ovqatlanish"],correct:0},
+  {q:"O‘smirning tengdoshlar bilan muloqoti nima uchun muhim?",a:["Ijtimoiy tajriba va o‘zini anglash uchun","Faqat vaqt o‘tkazish uchun","Faqat baho olish uchun","Faqat dam olish uchun"],correct:0},
+  {q:"O‘smirlik davrida o‘zini anglash qanday jarayon?",a:["O‘z xususiyatlari va imkoniyatlarini tushunish","Faqat boshqalarni kuzatish","Faqat taqlid qilish","Faqat yodlash"],correct:0},
+  {q:"O‘smir bilan ishlashda qaysi yondashuv maqsadga muvofiq?",a:["Hurmat va hamkorlikka asoslangan yondashuv","Faqat jazolash","Kamsitish","E’tiborsizlik"],correct:0},
+  {q:"O‘smirlik davrida hissiy o‘zgarishlar qanday namoyon bo‘lishi mumkin?",a:["Kayfiyatning o‘zgaruvchanligi","Hissiyotlarning butunlay yo‘qolishi","Faqat xotiraning yo‘qolishi","Faqat nutqning to‘xtashi"],correct:0}
  ]
 }
-
 ];
 
 /* O'ZGARUVCHILAR */
-
 let category="Barchasi";
 let tab="all";
 let currentTest=null;
@@ -1571,23 +682,60 @@ let questionIndex=0;
 let selected=null;
 let score=0;
 let answered=false;
+let testFinished=false;
 
 let totalPoints=Number(localStorage.getItem("rax_points")||0);
 let completed=JSON.parse(localStorage.getItem("rax_completed")||"[]");
 
+/* FAQAT 25 SAVOLLIK TEST UCHUN TAYMER */
+let quizTimerInterval=null;
+let remainingSeconds=0;
+
+function startQuizTimer(){
+ clearInterval(quizTimerInterval);
+ remainingSeconds=30*60;
+
+ const timer=document.getElementById("quizTimer");
+ timer.style.display="inline";
+ updateQuizTimer();
+
+ quizTimerInterval=setInterval(()=>{
+  remainingSeconds--;
+  updateQuizTimer();
+
+  if(remainingSeconds<=0){
+   clearInterval(quizTimerInterval);
+   alert("30 daqiqa tugadi! Test avtomatik yakunlanadi.");
+   finishTest();
+  }
+ },1000);
+}
+
+function updateQuizTimer(){
+ const timer=document.getElementById("quizTimer");
+ const minutes=Math.floor(remainingSeconds/60);
+ const seconds=remainingSeconds%60;
+
+ timer.textContent=
+  String(minutes).padStart(2,"0")+":"+
+  String(seconds).padStart(2,"0");
+
+ timer.style.color=remainingSeconds<=300?"#e53935":"#e34e5b";
+}
+
+function stopQuizTimer(){
+ clearInterval(quizTimerInterval);
+ quizTimerInterval=null;
+ const timer=document.getElementById("quizTimer");
+ if(timer) timer.style.display="none";
+}
+
 /* SAHIFANI OCHISH */
-
 function showPage(id,index){
-
- document.querySelectorAll(".page").forEach(p=>{
-  p.classList.remove("active");
- });
-
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
  document.getElementById(id).classList.add("active");
 
- document.querySelectorAll(".nav").forEach(n=>{
-  n.classList.remove("active");
- });
+ document.querySelectorAll(".nav").forEach(n=>n.classList.remove("active"));
 
  if(index!==undefined && document.querySelectorAll(".nav")[index]){
   document.querySelectorAll(".nav")[index].classList.add("active");
@@ -1598,170 +746,105 @@ function showPage(id,index){
 }
 
 /* FAN BO'YICHA OCHISH */
-
 function openCategory(value){
-
  category=value;
-
  showPage("testsPage",1);
 
  document.querySelectorAll(".chip").forEach(c=>{
-  c.classList.toggle(
-   "active",
-   c.textContent.trim().startsWith(value)
-  );
+  c.classList.toggle("active",c.textContent.trim().startsWith(value));
  });
 
  renderTests();
 }
 
 /* TESTLAR FILTRI */
-
 function setTab(value){
-
  tab=value;
-
- document.getElementById("allTab").classList.toggle(
-  "active",
-  value==="all"
- );
-
- document.getElementById("mineTab").classList.toggle(
-  "active",
-  value==="mine"
- );
-
+ document.getElementById("allTab").classList.toggle("active",value==="all");
+ document.getElementById("mineTab").classList.toggle("active",value==="mine");
  renderTests();
 }
 
 function setCategory(value,btn){
-
  category=value;
-
- document.querySelectorAll(".chip").forEach(c=>{
-  c.classList.remove("active");
- });
-
+ document.querySelectorAll(".chip").forEach(c=>c.classList.remove("active"));
  btn.classList.add("active");
-
  renderTests();
 }
 
 /* TESTLARNI CHIQARISH */
-
 function renderTests(){
-
  const search=document.getElementById("search").value.toLowerCase();
  const list=document.getElementById("testList");
 
  let filtered=tests.filter(t=>{
-
   let matchCategory=category==="Barchasi"||t.category===category;
-
-  let matchSearch=
-   t.title.toLowerCase().includes(search)||
+  let matchSearch=t.title.toLowerCase().includes(search)||
    t.desc.toLowerCase().includes(search);
-
   let matchTab=tab==="all"||completed.includes(t.id);
-
   return matchCategory&&matchSearch&&matchTab;
-
  });
 
  list.innerHTML="";
 
  if(!filtered.length){
-
   list.innerHTML='<div class="empty">Testlar topilmadi.</div>';
-
   return;
  }
 
  filtered.forEach(t=>{
-
   list.innerHTML+=`
-
   <article class="test-card">
-
    <div class="tags">
-
     <span class="tag">♧ ${t.tag}</span>
-
-    <span class="tag open">
-     ${completed.includes(t.id)?"Ishlangan":"Ochiq"}
-    </span>
-
+    <span class="tag open">${completed.includes(t.id)?"Ishlangan":"Ochiq"}</span>
    </div>
-
    <h3>${t.title}</h3>
-
    <p class="test-desc">${t.desc}</p>
-
    <div class="details">
     <span>☷ ${t.questions.length} savol</span>
-    <span>◷ Vaqtsiz</span>
+    <span>◷ ${t.id===6?"30 daqiqa":"Vaqtsiz"}</span>
     <span>♙ ${completed.includes(t.id)?"✓ Bajarilgan":"Yangi"}</span>
    </div>
-
-   <button class="start" onclick="startTest(${t.id})">
-    ▷ &nbsp; Ishlash
-   </button>
-
-  </article>
-
-  `;
-
+   <button class="start" onclick="startTest(${t.id})">▷ &nbsp; Ishlash</button>
+  </article>`;
  });
-
 }
 
 /* TESTNI BOSHLASH */
-
 function startTest(id){
-
  currentTest=tests.find(t=>t.id===id);
-
  if(!currentTest)return;
-questionIndex=0;
-score=0;
-selected=null;
-answered=false;
 
-showPage("quizPage");
+ questionIndex=0;
+ score=0;
+ selected=null;
+ answered=false;
+ testFinished=false;
 
-if(currentTest.id===6){
- startQuizTimer();
-}else{
- stopQuizTimer();
-}
+ showPage("quizPage");
 
-showQuestion();
+ if(currentTest.id===6){
+  startQuizTimer();
+ }else{
+  stopQuizTimer();
+ }
 
+ showQuestion();
 }
 
 /* SAVOLNI CHIQARISH */
-
 function showQuestion(){
-
  const q=currentTest.questions[questionIndex];
 
- document.getElementById("questionNumber").textContent=
-  (questionIndex+1)+"-savol";
-
- document.getElementById("questionCount").textContent=
-  currentTest.questions.length+" ta";
-
+ document.getElementById("questionNumber").textContent=(questionIndex+1)+"-savol";
+ document.getElementById("questionCount").textContent=currentTest.questions.length+" ta";
  document.getElementById("progressBar").style.width=
   (questionIndex/currentTest.questions.length*100)+"%";
-
  document.getElementById("questionText").textContent=q.q;
-
  document.getElementById("feedback").className="feedback";
-
  document.getElementById("feedback").textContent="";
-
- document.getElementById("nextBtn").textContent=
-  "Javobni tasdiqlash";
+ document.getElementById("nextBtn").textContent="Javobni tasdiqlash";
 
  document.getElementById("options").innerHTML=q.a.map((a,i)=>
   `<button class="option" onclick="chooseAnswer(${i})">${"ABCD"[i]}) ${a}</button>`
@@ -1772,338 +855,201 @@ function showQuestion(){
 }
 
 /* JAVOB TANLASH */
-
 function chooseAnswer(i){
-
  if(answered)return;
-
  selected=i;
 
  document.querySelectorAll(".option").forEach((b,n)=>{
-
   b.classList.toggle("selected",n===i);
-
  });
-
 }
 
 /* KEYINGI SAVOL */
-
 function nextQuestion(){
+ if(testFinished)return;
 
  const q=currentTest.questions[questionIndex];
 
  if(!answered){
-
   if(selected===null){
-
    alert("Avval javob variantini tanlang!");
-
    return;
   }
 
   answered=true;
-
   const buttons=document.querySelectorAll(".option");
-
   buttons[q.correct].classList.add("correct");
 
   const feedback=document.getElementById("feedback");
 
   if(selected===q.correct){
-
    score++;
-
    feedback.textContent="✓ To‘g‘ri javob!";
-
    feedback.style.background="#e9f8f0";
-
    feedback.style.color="#26865b";
-
   }else{
-
    buttons[selected].classList.add("wrong");
-
-   feedback.textContent=
-    "✗ Noto‘g‘ri javob. To‘g‘ri javob: "+q.a[q.correct];
-
+   feedback.textContent="✗ Noto‘g‘ri javob. To‘g‘ri javob: "+q.a[q.correct];
    feedback.style.background="#fff0f1";
-
    feedback.style.color="#c34b55";
-
   }
 
   feedback.classList.add("show");
-
   document.getElementById("nextBtn").textContent=
    questionIndex===currentTest.questions.length-1
-   ?"Natijani ko‘rish"
-   :"Keyingi savol →";
-
+   ?"Natijani ko‘rish":"Keyingi savol →";
   return;
  }
 
  if(questionIndex<currentTest.questions.length-1){
-
   questionIndex++;
-
   showQuestion();
-
  }else{
-
   finishTest();
-
  }
-
 }
 
 /* TEST NATIJASI */
+async function finishTest(){
+ if(testFinished || !currentTest)return;
+ testFinished=true;
 
-stopQuizTimer();async function finishTest(){
+ stopQuizTimer();
 
  const total=currentTest.questions.length;
-
  const percent=Math.round(score/total*100);
 
  totalPoints+=score;
-
  localStorage.setItem("rax_points",totalPoints);
 
  if(!completed.includes(currentTest.id)){
-
   completed.push(currentTest.id);
-
-  localStorage.setItem(
-   "rax_completed",
-   JSON.stringify(completed)
-  );
-
+  localStorage.setItem("rax_completed",JSON.stringify(completed));
  }
 
- document.getElementById("resultPercent").textContent=
-  percent+"%";
-
+ document.getElementById("resultPercent").textContent=percent+"%";
  document.getElementById("resultTitle").textContent=
-  percent>=80
-  ?"Ajoyib natija!"
-  :percent>=60
-  ?"Yaxshi natija!"
-  :"Yana mashq qiling!";
+  percent>=80?"Ajoyib natija!":percent>=60?"Yaxshi natija!":"Yana mashq qiling!";
 
  document.getElementById("resultText").textContent=
   `${total} ta savoldan ${score} tasiga to‘g‘ri javob berdingiz.`;
 
  updateProfile();
-
  showPage("resultPage");
 
  /* SUPABASEGA NATIJA SAQLASH */
-
  try{
-
-  const { error } = await supabaseClient
+  const {error}=await supabaseClient
    .from("test_results")
    .insert([{
-
     telegram_id:
-     window.Telegram?.WebApp?.initDataUnsafe?.user?.id?.toString()
-     ||"web_user",
-
+     window.Telegram?.WebApp?.initDataUnsafe?.user?.id?.toString()||"web_user",
     full_name:
-     window.Telegram?.WebApp?.initDataUnsafe?.user?.first_name
-     ||"Foydalanuvchi",
-
+     window.Telegram?.WebApp?.initDataUnsafe?.user?.first_name||"Foydalanuvchi",
     score:score,
-
     total:total,
-
     percentage:percent
-
    }]);
 
   if(error){
-
    console.error("Saqlash xatosi:",error);
-
   }else{
-
    console.log("Natija Supabase'ga saqlandi!");
-
   }
-
  }catch(e){
-
   console.error("Ulanish xatosi:",e);
-
  }
-
 }
 
 /* PROFILNI YANGILASH */
-
 function updateProfile(){
-
  document.getElementById("points").textContent=totalPoints;
-
  document.getElementById("ratingScore").textContent=totalPoints;
-
  document.getElementById("ratingTests").textContent=completed.length;
-
  document.getElementById("profileTests").textContent=completed.length;
-
  document.getElementById("profilePoints").textContent=totalPoints;
-
  document.getElementById("mineCount").textContent=completed.length;
-
  document.getElementById("homeCompleted").textContent=completed.length;
-
  document.getElementById("homePoints").textContent=totalPoints;
-
  document.getElementById("homeTests").textContent=tests.length;
-
 }
 
 /* TELEGRAM PROFILI */
-
 function updateTelegramProfile(){
-
  try{
-
   const user=Telegram.WebApp.initDataUnsafe.user;
-
   if(user){
-
    document.getElementById("profileName").textContent=
     [user.first_name,user.last_name].filter(Boolean).join(" ");
-
   }
-
  }catch(e){}
-
 }
 
 /* DASTURNI ISHGA TUSHIRISH */
-
 renderTests();
-
 updateProfile();
-
 updateTelegramProfile();
-
 </script>
 
-
-<style>
-.premium-box {
-  background: linear-gradient(145deg,#24104d,#5525a5);
-  color: white;
-  padding: 22px;
-  border-radius: 20px;
-  text-align: center;
-  margin: 15px;
-  box-shadow: 0 8px 25px #0002;
-}
-.premium-box h1 {
-  font-size: 34px;
-  margin: 12px 0;
-}
-.premium-box button {
-  width: 100%;
-  padding: 14px;
-  border: 0;
-  border-radius: 12px;
-  margin-top: 12px;
-  font-size: 16px;
-  font-weight: bold;
-  cursor: pointer;
-}
-.pay-btn { background: #fff; color: #5525a5; }
-.receipt-btn { background: #20c77a; color: white; }
-.premium-info {
-  background: white;
-  color: #222;
-  border-radius: 14px;
-  padding: 15px;
-  margin-top: 18px;
-}
-.premium-info input {
-  width: 100%;
-  padding: 12px;
-  box-sizing: border-box;
-  border: 1px solid #ddd;
-  border-radius: 10px;
-  margin-top: 8px;
-}
-</style>
-
+<!-- PREMIUM OBUNA -->
 <div id="premiumPayment" class="premium-box">
-  <h2>👑 PREMIUM OBUNA</h2>
-  <p>PSIXOLOGIYA RAXIMOV</p>
-  <h1>50 000 so‘m</h1>
-  <p>30 kunlik foydalanish</p>
+ <h2>👑 PREMIUM OBUNA</h2>
+ <p>PSIXOLOGIYA RAXIMOV</p>
+ <h1>50 000 so‘m</h1>
+ <p>30 kunlik foydalanish</p>
 
-  <div class="premium-info">
-    <h3>💳 HUMO KARTA</h3>
-    <p id="premiumCard">9860030195708703</p>
-    <button class="pay-btn" onclick="copyPremiumCard()">
-      📋 Karta raqamini nusxalash
-    </button>
-  </div>
+ <div class="premium-info">
+  <h3>💳 HUMO KARTA</h3>
+  <p id="premiumCard">9860030195708703</p>
+  <button class="pay-btn" onclick="copyPremiumCard()">📋 Karta raqamini nusxalash</button>
+ </div>
 
-  <div class="premium-info">
-    <h3>📩 To‘lov chekini yuborish</h3>
-    <p>To‘lovni amalga oshirgach, chekni administratorga yuboring.</p>
-    <input id="payerName" placeholder="Ism va familiyangiz">
-    <button class="receipt-btn" onclick="sendPremiumReceipt()">
-      Chek yuborish
-    </button>
-  </div>
+ <div class="premium-info">
+  <h3>📩 To‘lov chekini yuborish</h3>
+  <p>To‘lovni amalga oshirgach, chekni administratorga yuboring.</p>
+  <input id="payerName" placeholder="Ism va familiyangiz">
+  <button class="receipt-btn" onclick="sendPremiumReceipt()">Chek yuborish</button>
+ </div>
 
-  <p>To‘lov administrator tomonidan tekshiriladi.</p>
+ <p>To‘lov administrator tomonidan tekshiriladi.</p>
 </div>
 
 <script>
-const PREMIUM_CARD = "9860030195708703";
-const ADMIN_TELEGRAM = "@raximovravshan";
+const PREMIUM_CARD="9860030195708703";
+const ADMIN_TELEGRAM="raximovravshan";
 
-document.getElementById("premiumCard").textContent =
-  PREMIUM_CARD === "9860030195708703"
- 
-  : PREMIUM_CARD.replace(/(.{4})/g, "$1 ").trim();
+document.getElementById("premiumCard").textContent=
+ PREMIUM_CARD.replace(/(.{4})/g,"$1 ").trim();
 
-function copyPremiumCard() {
-  if (PREMIUM_CARD === "9860030195708703") {
- 
-    return;
-  }
-
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(PREMIUM_CARD)
-      .then(() => alert("Karta raqami nusxalandi."));
-  } else {
-    alert("Karta raqami: " + PREMIUM_CARD);
-  }
+function copyPremiumCard(){
+ if(navigator.clipboard && navigator.clipboard.writeText){
+  navigator.clipboard.writeText(PREMIUM_CARD)
+   .then(()=>alert("Karta raqami nusxalandi."))
+   .catch(()=>alert("Karta raqami: "+PREMIUM_CARD));
+ }else{
+  alert("Karta raqami: "+PREMIUM_CARD);
+ }
 }
 
-function sendPremiumReceipt() {
-  const name = document.getElementById("payerName").value.trim();
+function sendPremiumReceipt(){
+ const name=document.getElementById("payerName").value.trim();
 
-  if (!name) {
-    alert("Ism va familiyangizni kiriting.");
-    return;
-  }
+ if(!name){
+  alert("Ism va familiyangizni kiriting.");
+  return;
+ }
 
-  const message =
-    "Assalomu alaykum. Premium obuna uchun 50 000 so‘m to‘ladim.\n" +
-    "Ism: " + name +
-    "\nIltimos, obunamni tekshirib faollashtiring.";
+ const message=
+  "Assalomu alaykum. Premium obuna uchun 50 000 so‘m to‘ladim.\n"+
+  "Ism: "+name+
+  "\nIltimos, obunamni tekshirib faollashtiring.";
 
-  const url =
-    "https://t.me/" + ADMIN_TELEGRAM +
-    "?text=" + encodeURIComponent(message);
+ const url="https://t.me/"+ADMIN_TELEGRAM+
+  "?text="+encodeURIComponent(message);
 
-  window.open(url, "_blank");
+ window.open(url,"_blank");
 }
 </script>
+
 </body>
 </html>
