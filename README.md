@@ -1084,5 +1084,18 @@ function sendPremiumReceipt(){
     if (page) page.style.display = "block";
   }
 })();
+</script><script>
+(function () {
+  const ADMIN_ID = "5222537476";
+
+  const user = window.Telegram?.WebApp?.initDataUnsafe?.user;
+
+  const adminPage = document.getElementById("adminPage");
+
+  if (adminPage) {
+    adminPage.style.display =
+      user && String(user.id) === ADMIN_ID ? "block" : "none";
+  }
+})();
 </script></body>
 </html>
