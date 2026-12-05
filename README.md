@@ -1051,5 +1051,38 @@ function sendPremiumReceipt(){
 }
 </script>
 
-</body>
+<!-- ADMIN PANEL -->
+<section id="adminPage" style="display:none;padding:18px 14px 90px;">
+  <h2 style="color:#6256e8;">🔐 ADMIN PANEL</h2>
+  <p>Faqat administrator uchun</p>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+    <div style="background:#f0edff;padding:16px;border-radius:14px;">
+      <small>Jami foydalanuvchilar</small>
+      <h2 id="adminUsersCount">0</h2>
+    </div>
+    <div style="background:#eaf7ff;padding:16px;border-radius:14px;">
+      <small>Test topshirishlar</small>
+      <h2 id="adminTestsCount">0</h2>
+    </div>
+  </div>
+
+  <h3>Foydalanuvchilar</h3>
+  <div id="adminUsersList">Ma’lumotlar hali yuklanmagan.</div>
+
+  <h3>Test natijalari</h3>
+  <div id="adminResultsList">Ma’lumotlar hali yuklanmagan.</div>
+</section>
+
+<script>
+(function(){
+  const ADMIN_ID = "5222537476";
+  const tgUser = window.Telegram?.WebApp?.initDataUnsafe?.user;
+
+  if (tgUser && String(tgUser.id) === ADMIN_ID) {
+    const page = document.getElementById("adminPage");
+    if (page) page.style.display = "block";
+  }
+})();
+</script></body>
 </html>
