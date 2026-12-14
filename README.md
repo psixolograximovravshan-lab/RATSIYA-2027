@@ -1097,5 +1097,149 @@ function sendPremiumReceipt(){
       user && String(user.id) === ADMIN_ID ? "block" : "none";
   }
 })();
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PSIXOLOGIYA RAXIMOV — Murakkab test</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f2fb;font-family:Arial,sans-serif;color:#25243a}
+header{background:#6256e8;color:white;padding:20px;text-align:center}
+main{max-width:800px;margin:18px auto;padding:12px}
+.card{background:white;border-radius:14px;padding:18px;margin-bottom:15px;box-shadow:0 3px 12px #0000000d}
+button{border:0;border-radius:9px;padding:13px 18px;background:#6256e8;color:white;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.4}
+.option{display:block;width:100%;text-align:left;background:#f0effb;color:#29263d;margin:9px 0;border:2px solid transparent}
+.option.selected{border-color:#6256e8;background:#e5e2ff}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+#timer{font-size:22px;font-weight:bold;color:#dc3545}
+#testArea,#result{display:none}
+.small{color:#777;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+<h2>PSIXOLOGIYA RAXIMOV</h2>
+<p>Bilim • Tajriba • Natija</p>
+</header>
+<main>
+<div class="card" id="start">
+<h2>Shaxs to‘g‘risida ilmiy ma’lumotlar va nazariyalar</h2>
+<p>25 ta murakkab savol | 30 daqiqa</p>
+<p class="small">Har bir savolda faqat bitta javobni belgilang.</p>
+<button onclick="startTest()">TESTNI BOSHLASH</button>
+</div>
+
+<div id="testArea">
+<div class="card">
+<div style="display:flex;justify-content:space-between">
+<b id="counter"></b><span id="timer">30:00</span>
+</div>
+<div style="background:#eee;height:7px;border-radius:8px;margin-top:12px">
+<div id="progress" style="height:7px;background:#6256e8;width:0%;border-radius:8px"></div>
+</div>
+</div>
+<div class="card">
+<h3 id="question"></h3>
+<div id="options"></div>
+<div class="nav">
+<button onclick="prev()">OLDINGI</button>
+<button onclick="next()">KEYINGI</button>
+</div>
+</div>
+<button style="width:100%;background:#198754" onclick="finish()">TESTNI YAKUNLASH</button>
+</div>
+
+<div id="result" class="card">
+<h2>TEST NATIJASI</h2>
+<h1 id="score"></h1>
+<p id="percent"></p>
+<div id="details"></div>
+<button onclick="location.reload()">QAYTA ISHLASH</button>
+</div>
+</main>
+<script>
+const questions = [
+["Individ va shaxs tushunchalariga doir qaysi hukm noto‘g‘ri?",["Ruhiy sog‘lom katta yoshdagi inson ham, aqli zaif kishi ham biologik nuqtai nazardan individ hisoblanadi, ammo faqat birinchisigina shaxs darajasiga ko‘tarila oladi.","Shaxsni faqat ijtimoiy muhit mahsuli deb tushuntirish va faoliyat rolini inkor etish biryoqlama yondashuvdir.","Inson shaxs sifatida dunyoga keladi va biologik individlik xususiyatlarini yo‘qotadi.","Shaxs ijtimoiy tajribani o‘zlashtirish jarayonida o‘z munosabatlarini namoyon qiladi."],"C"],
+["Endopsixika va ekzopsixika haqidagi to‘g‘ri mulohazani aniqlang.",["Endopsixika tashqi muhitga munosabatlarni ifodalaydi.","Idrok, xotira, tafakkur va iroda endopsixikaga, mayllar, ideallar va dunyoqarash ekzopsixikaga kiradi.","Ekzopsixika faqat biologik omillarga bog‘liq.","Endopsixik xususiyatlar insonda saqlanmaydi."],"B"],
+["Motiv va e’tiqod tushunchalarining o‘zaro bog‘liqligi qanday?",["Motiv anglangan ehtiyojlar majmuasi, e’tiqod tashqi qo‘zg‘atuvchidir.","E’tiqod birlamchi sabab, motiv esa dunyoqarashdir.","Motiv faoliyatga undovchi sabab, e’tiqod esa anglangan ehtiyojlar va dunyoqarash bilan bog‘liq.","Ikkalasi faqat biologik ehtiyojlardir."],"C"],
+["Biogenetik nazariya vakillari va g‘oyalari mosligini toping: 1. Haeckel va Müller; 2. Stern; 3. Hall; 4. Kretschmer. a) Bola insoniyat taraqqiyotini takrorlaydi; b) Individ rivojlanishi tarixiy taraqqiyotning qisqacha takrorlanishi; c) Tana tuzilishi va ruhiy xususiyatlar bog‘liqligi; d) O‘smirlik sivilizatsiyaga o‘tishni takrorlaydi.",["1-b, 2-a, 3-d, 4-c","1-a, 2-b, 3-c, 4-d","1-d, 2-c, 3-b, 4-a","1-b, 2-d, 3-a, 4-c"],"A"],
+["Hallning rekapitulyatsiya qonuniga ko‘ra yosh davrlari mosligini toping.",["Go‘daklik — ovchilik; bolalik — sivilizatsiya; o‘smirlik — hayvonot bosqichi.","Go‘daklik — hayvonot bosqichi; bolalik — ovchilik; o‘smirlik — sivilizatsiyaga o‘tish.","Go‘daklik — sivilizatsiya; bolalik — hayvonot; o‘smirlik — ovchilik.","Go‘daklik — ibtidoiy jamoa; bolalik — dehqonchilik; o‘smirlik — sanoat."],"B"],
+["Kretschmerning sikloid va shizoid tiplariga oid to‘g‘ri fikrni toping.",["Sikloid — kamgap; shizoid — hissiyotga boy.","Sikloid — tez qo‘zg‘aluvchan, hissiyotga boy; shizoid — kamgap, hissiyotini cheklovchi.","Har ikkisi faqat ijtimoiy rollar natijasidir.","Kretschmer o‘smirlikdagi affektiv holatlarni inkor etgan."],"B"],
+["Gesell va Hall taraqqiyotni qanday model asosida tushuntirgan?",["Biogenetik model; regressiya, stagnatsiya va progressiya.","Dialektik model; muvozanat, integratsiya va yangilanish.","Sotsiogenetik model; ijtimoiylashuv va moslashuv.","Psixodinamik model; ishonch va shubha."],"B"],
+["Sotsiogenetik nazariyaga oid qaysi ma’lumot xato?",["Inson biologik mavjudot bo‘lib tug‘iladi, ijtimoiy muhitda shaxsga aylanadi.","Rollar nazariyasida jamiyat status va unga mos xulqni belgilaydi.","Individual tajriba nazariyasiga Kurt Lewin asos solgan.","Fazoviy zarurat maydoni nazariyasida xulq ehtiyoj va maqsadlar bilan bog‘liq."],"C"],
+["Psixogenetik yondashuvning asosiy farqi nimada?",["Biologik va ijtimoiy omillarni inkor etadi.","Biologik va ijtimoiy omillarni inkor etmay, psixik jarayonlar rivojiga urg‘u beradi.","Faqat ijtimoiy rollarni o‘rganadi.","Faqat tana tuzilishini o‘rganadi."],"B"],
+["Erikson davrlari mosligini toping: 1. Ilk bolalik; 2. O‘yin yoshi; 3. O‘spirinlik; 4. Yetuklik. a) Individuallikni anglash; b) Mustaqillik yoki uyat; c) Samaradorlik yoki turg‘unlik; d) Tashabbuskorlik.",["1-b, 2-d, 3-a, 4-c","1-d, 2-b, 3-c, 4-a","1-b, 2-a, 3-d, 4-c","1-c, 2-d, 3-a, 4-b"],"A"],
+["Eriksonning oltinchi va sakkizinchi davrlari mazmunini toping.",["Oltinchi — mehnatsevarlik; sakkizinchi — yolg‘izlik.","Oltinchi — yaqinlik va sevgi yoki yolg‘izlik; sakkizinchi — hayotdan qoniqish yoki umidsizlik.","Oltinchi — ishonch; sakkizinchi — individuallik.","Har ikkisi o‘qishdagi qiyinchiliklar bilan bog‘liq."],"B"],
+["Spranger qarashlariga ko‘ra qaysi fikr noto‘g‘ri?",["Qizlarda 13–19, yigitlarda 14–22 yosh oralig‘ini muhim deb hisoblagan.","Bu davrda refleksiya va individuallik anglanadi.","14–19 yoshdagi inqiroz o‘z imkoniyatlarini anglash, tanholik va tushunilmaslik hissi bilan bog‘liq.","14–19 yoshdagi inqiroz bolalikdan kattalikka o‘tish, 12–13 yoshdagi inqiroz esa tanholik bilan bog‘liq."],"C"],
+["Piaget intellekt rivojlanish bosqichlari ketma-ketligini toping.",["Sensomotor 0–2; konkret 2–7; operatsiyalargacha 7–11; formal 11–12 dan.","Sensomotor 0–2; operatsiyalargacha 2–7; konkret 7–11; formal 11–12 dan.","Operatsiyalargacha 0–2; sensomotor 2–7; formal 7–11; konkret 11–12 dan.","Sensomotor 0–3; operatsiyalargacha 3–7; konkret 7–12; formal 12–18."],"B"],
+["Henri Wallon tasnifiga mos javobni toping.",["Kognitiv jarayonlar: sensomotor, konkret, formal.","Motivatsion jarayonlar: chaqaloqlik, mehnatni anglash.","Emotsional va ijtimoiy jarayonlar: impulsiv harakatlar, emotsional rivojlanish, sensomotor uyg‘unlashuv, personalizm.","Biologik instinktlar: go‘daklik, o‘yin, yetuklik."],"C"],
+["Vygotskiy inqiroz davrlari ketma-ketligini toping.",["Go‘daklik 2 oy–1 yosh; 1 yosh inqirozi; ilk bolalik 1–3; 3 yosh inqirozi; maktabgacha 3–7; 7 yosh inqirozi; maktab yoshi 8–12; 12 yosh inqirozi; o‘smirlik 14–18; 17 yosh inqirozi.","Chaqaloqlik 0–1; 1 yosh inqirozi; ilk bolalik 1–3; 3 yosh inqirozi; maktabgacha 3–6; 6 yosh inqirozi; maktab yoshi 7–11; 13 yosh inqirozi; o‘smirlik 14–17.","Go‘daklik 0–1; 2 yosh inqirozi; ilk bolalik 2–4; 4 yosh inqirozi; maktabgacha 4–7; 7 yosh inqirozi; maktab yoshi 7–11; 11 yosh inqirozi; o‘smirlik 12–16.","Go‘daklik 2 oy–1 yosh; 1 yosh inqirozi; ilk bolalik 1–3; 3 yosh inqirozi; maktabgacha 3–7; 7 yosh inqirozi; maktab yoshi 7–11; 13 yosh inqirozi; o‘smirlik 14–18; 18 yosh inqirozi."],"A"],
+["Bojovich va Elkonin tasniflarini qiyoslang.",["Bojovich rolli o‘yinlar va o‘qish faoliyatini, Elkonin motivatsion rivojlanishni asos qilgan.","Bojovich motivatsion rivojlanishni, Elkonin yetakchi faoliyat turlarini asos qilgan.","Bojovich faqat kognitiv rivojlanishni, Elkonin sakkiz psixosotsial bosqichni asos qilgan.","Har ikkisi faqat biogenetik qonuniyatlarga asoslangan."],"B"],
+["Elkonin tasnifida yosh va yetakchi faoliyat mosligini toping: 1. Go‘daklik; 2. Ilk bolalik; 3. O‘smirlik; 4. Ilk o‘spirinlik. a) Yaqin muloqot va o‘zini anglash; b) Kasb tanlash va ta’lim; c) Emotsional muloqot; d) Predmetlar bilan harakat.",["1-c, 2-d, 3-a, 4-b","1-d, 2-c, 3-b, 4-a","1-c, 2-a, 3-d, 4-b","1-b, 2-d, 3-a, 4-c"],"A"],
+["Rubinshteyn, Platonov, Parsons va Mead qarashlari mosligini toping: 1. Rubinshteyn; 2. Platonov; 3. Parsons va Mead. a) Ijtimoiy rol va faoliyat; b) Ijtimoiy rollar va mavqe; c) Ichki sharoitlar majmuasi.",["1-a, 2-c, 3-b","1-c, 2-a, 3-b","1-b, 2-a, 3-c","1-c, 2-b, 3-a"],"B"],
+["Platonov shaxs tuzilmasining tarkibiy qismlarini toping.",["Yo‘nalganlik; ijtimoiy tajriba; psixologik aks ettirish shakllari; biologik jihatdan shartlangan xususiyatlar.","Endopsixika; ekzopsixika; individuallik; subyektlik.","Psixik jarayonlar; holatlar; xususiyatlar.","O‘tmishdagi, hozirgi, kelajakdagi, ideal va dinamik Men."],"A"],
+["Odam, individ, shaxs va individuallik haqidagi qaysi fikr mos emas?",["Odam ong va tafakkurga ega biologik mavjudotdir.","Shaxs ijtimoiy-psixologik sifatlar majmuasidir.","Psixik xususiyatlari bir xil bo‘lgan ikki inson mavjud bo‘lishi mumkin.","Individ lotincha individuum — ajralmas, alohida zot."],"C"],
+["Psixik hodisalarni uch guruhga ajratishning ilmiy-amaliy ahamiyati nima?",["Tana tuzilishi va ruhiy xususiyatlar bog‘liqligini isbotlaydi.","Psixikaning tuzilishini tizimli tushuntiradi.","Faqat ijtimoiy muhit ta’sirini asoslaydi.","Tarixiy bosqichlarni taqqoslaydi."],"B"],
+["Insonni o‘rganishga oid yo‘nalishlardan qaysi biri kirmaydi?",["Inson va tabiat; inson va jamiyat.","Inson va texnika; inson va madaniyat.","Inson va ma’naviyat; inson va koinot.","Inson va g‘ayritabiiy kuchlar; inson va irsiy kodlar."],"D"],
+["Har qanday shaxs subyekt bo‘la olmasligi qanday asoslanadi?",["Subyekt faqat biologik ehtiyojlarni qondiradi.","Subyekt ongli faoliyat yuritib, o‘z harakatlarini boshqaradi; shaxs esa ijtimoiy munosabatlarda shakllanadi.","Har qanday shaxs harakatlarini ongli boshqaradi.","Subyekt bo‘lish uchun faqat endopsixika kifoya."],"B"],
+["Men obrazining beshta turini aniqlang.",["Biologik, psixologik, ijtimoiy, ma’naviy, jismoniy Men.","Real, ko‘zgudagi, ijtimoiy, kasbiy, oilaviy Men.","O‘tmishdagi, hozirgi, kelajakdagi, ideal, dinamik Men.","Ongli, ongsiz, ongosti, subyektiv, obyektiv Men."],"C"],
+["Freud ta’limoti va boshqa yo‘nalishlar o‘rtasidagi munosabat haqida to‘g‘ri xulosani toping.",["Freud ta’limoti biologizmga yaqin: ongsiz biologik mayllar va libido xulqqa ta’sir qiladi; unga qarama-qarshi yo‘nalish sifatida sotsiogenetik yondashuv shakllangan.","Freud sotsiogenetik nazariyaning asoschisi bo‘lgan.","Freud xulqni faqat ongli ijtimoiy rollar bilan tushuntirgan.","Freud Lewin nazariyasi bilan bir xil bo‘lib, biologik omillarni inkor etadi."],"A"]
+];
+
+let current=0, answers={}, time=1800, interval;
+
+function startTest(){
+ document.getElementById('start').style.display='none';
+ document.getElementById('testArea').style.display='block';
+ showQuestion();
+ interval=setInterval(()=>{
+ time--;
+ let m=Math.floor(time/60),s=time%60;
+ document.getElementById('timer').textContent=
+ String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+ if(time<=0)finish();
+ },1000);
+}
+function showQuestion(){
+ let q=questions[current];
+ document.getElementById('counter').textContent=`Savol ${current+1} / 25`;
+ document.getElementById('question').textContent=(current+1)+'. '+q[0];
+ document.getElementById('progress').style.width=((current+1)/25*100)+'%';
+ let box=document.getElementById('options');box.innerHTML='';
+ q[1].forEach((op,i)=>{
+ let b=document.createElement('button');
+ b.className='option'+(answers[current]===String.fromCharCode(65+i)?' selected':'');
+ b.textContent=String.fromCharCode(65+i)+') '+op;
+ b.onclick=()=>{
+ answers[current]=String.fromCharCode(65+i);
+ showQuestion();
+ };
+ box.appendChild(b);
+ });
+}
+function next(){if(current<24){current++;showQuestion()}}
+function prev(){if(current>0){current--;showQuestion()}}
+function finish(){
+ if(document.getElementById('testArea').style.display==='none')return;
+ clearInterval(interval);
+ let correct=0,html='';
+ questions.forEach((q,i)=>{
+ let right=q[2],user=answers[i]||'Javob berilmagan';
+ if(user===right)correct++;
+ html+=`<p>${i+1}. Siz: <b>${user}</b> | To‘g‘ri: <b>${right}</b> ${user===right?'✅':'❌'}</p>`;
+ });
+ document.getElementById('testArea').style.display='none';
+ document.getElementById('result').style.display='block';
+ document.getElementById('score').textContent=correct+' / 25';
+ document.getElementById('percent').textContent='Natija: '+(correct*4)+'%';
+ document.getElementById('details').innerHTML=html;
+}
+</script>
+</body>
+</html>
+
 </script></body>
 </html>
