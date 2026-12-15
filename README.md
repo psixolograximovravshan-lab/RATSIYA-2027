@@ -849,8 +849,10 @@ const tests=[{
    ],
    correct:0
   }
- ]
-},/* O'ZGARUVCHILAR */
+ ]}];
+
+ /* O'ZGARUVCHILAR */
+
 let category="Barchasi";
 let tab="all";
 let currentTest=null;
