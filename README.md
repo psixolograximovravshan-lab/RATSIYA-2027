@@ -351,9 +351,7 @@ const supabaseClient = window.supabase.createClient(
   <div class="stat-row"><span>To‘plangan ball</span><b id="homePoints">0</b></div>
   <div class="stat-row"><span>Jami testlar</span><b id="homeTests">0</b></div>
  </div>
-</section>
-
-<section id="testsPage" class="page">
+</section><section id="testsPage" class="page">
  <h1>Testlar</h1>
  <p class="subtitle">Fan bo‘yicha saralang yoki test nomidan qidiring.</p>
 
@@ -460,9 +458,7 @@ if(window.Telegram && Telegram.WebApp){
 }
 
 /* TESTLAR */
-const tests=[
-
-{
+const tests=[{
  id:6,
  title:"Psixologiya – murakkablashtirilgan 25 ta savol",
  category:"Psixologiya",
@@ -596,85 +592,265 @@ const tests=[
    correct:0
   }
  ]
-},
-
-{
- id:1,
- title:"Psixologiya – umumiy tushunchalar",
+},{
+ id:7,
+ title:"Umumiy psixologiya — 2-daraja",
  category:"Psixologiya",
- desc:"Umumiy psixologiya bo‘yicha nazorat testi.",
- tag:"Psixologiya",
+ desc:"Shaxs to‘g‘risida ilmiy ma’lumotlar va nazariyalar bo‘yicha 25 ta murakkab savol.",
+ tag:"2-daraja",
+ time:30,
  questions:[
-  {q:"Psixologiya fanining o‘rganish predmeti nima?",a:["Ruhiy hodisalar va qonuniyatlar","Faqat tana tuzilishi","Faqat ijtimoiy guruhlar","Faqat nutq tovushlari"],correct:0},
-  {q:"Sezgi deb nimaga aytiladi?",a:["Narsa va hodisalarning ayrim xususiyatlarini aks ettirishga","Voqealarni eslab qolishga","Mantiqiy xulosa chiqarishga","Maqsad qo‘yishga"],correct:0},
-  {q:"Xotira jarayonlariga qaysilar kiradi?",a:["Sezish va idrok","Esda olib qolish, saqlash, esga tushirish va unutish","Faqat diqqat","Faqat tafakkur"],correct:1},
-  {q:"Diqqatning asosiy vazifasi nima?",a:["Faoliyatni muayyan obyektga yo‘naltirish va jamlash","Axborotni unutish","Harakatni to‘xtatish","Faqat his qilish"],correct:0},
-  {q:"Tafakkur qanday jarayon?",a:["Voqelikni umumlashgan va bilvosita aks ettirish","Faqat tovushni eshitish","Faqat rangni ko‘rish","Faqat his-tuyg‘u"],correct:0}
+  {
+   q:"Individ va shaxs tushunchalariga doir qaysi hukm noto‘g‘ri?",
+   a:[
+    "Ruhiy sog‘lom katta yoshdagi inson ham, aqli zaif kishi ham biologik nuqtai nazardan individ hisoblanadi, ammo faqat birinchisigina shaxs darajasiga ko‘tarila oladi.",
+    "Shaxsni faqat ijtimoiy muhit mahsuli deb tushuntirish va faoliyat rolini inkor etish biryoqlama yondashuvdir.",
+    "Inson shaxs sifatida dunyoga keladi va biologik individlik xususiyatlarini yo‘qotadi.",
+    "Shaxs ijtimoiy tajribani o‘zlashtirish jarayonida o‘z munosabatlarini namoyon qiladi."
+   ],
+   correct:2
+  },
+  {
+   q:"Endopsixika va ekzopsixika haqidagi to‘g‘ri mulohazani aniqlang.",
+   a:[
+    "Endopsixika tashqi muhitga munosabatlarni ifodalaydi.",
+    "Idrok, xotira, tafakkur va iroda endopsixikaga, mayllar, ideallar va dunyoqarash ekzopsixikaga kiradi.",
+    "Ekzopsixika faqat biologik omillarga bog‘liq.",
+    "Endopsixik xususiyatlar insonda saqlanmaydi."
+   ],
+   correct:1
+  },
+  {
+   q:"Motiv va e’tiqod tushunchalarining o‘zaro bog‘liqligi qanday?",
+   a:[
+    "Motiv anglangan ehtiyojlar majmuasi, e’tiqod tashqi qo‘zg‘atuvchidir.",
+    "E’tiqod birlamchi sabab, motiv esa dunyoqarashdir.",
+    "Motiv faoliyatga undovchi sabab, e’tiqod esa anglangan ehtiyojlar va dunyoqarash bilan bog‘liq.",
+    "Ikkalasi faqat biologik ehtiyojlardir."
+   ],
+   correct:2
+  },
+  {
+   q:"Biogenetik nazariya vakillari va g‘oyalari mosligini toping: 1. Haeckel va Müller; 2. Stern; 3. Hall; 4. Kretschmer. a) Bola insoniyat taraqqiyotini takrorlaydi; b) Individ rivojlanishi tarixiy taraqqiyotning qisqacha takrorlanishi; c) Tana tuzilishi va ruhiy xususiyatlar bog‘liqligi; d) O‘smirlik sivilizatsiyaga o‘tishni takrorlaydi.",
+   a:[
+    "1-b, 2-a, 3-d, 4-c",
+    "1-a, 2-b, 3-c, 4-d",
+    "1-d, 2-c, 3-b, 4-a",
+    "1-b, 2-d, 3-a, 4-c"
+   ],
+   correct:0
+  },
+  {
+   q:"Hallning rekapitulyatsiya qonuniga ko‘ra yosh davrlari mosligini toping.",
+   a:[
+    "Go‘daklik — ovchilik; bolalik — sivilizatsiya; o‘smirlik — hayvonot bosqichi.",
+    "Go‘daklik — hayvonot bosqichi; bolalik — ovchilik; o‘smirlik — sivilizatsiyaga o‘tish.",
+    "Go‘daklik — sivilizatsiya; bolalik — hayvonot; o‘smirlik — ovchilik.",
+    "Go‘daklik — ibtidoiy jamoa; bolalik — dehqonchilik; o‘smirlik — sanoat."
+   ],
+   correct:1
+  },
+  {
+   q:"Kretschmerning sikloid va shizoid tiplariga oid to‘g‘ri fikrni toping.",
+   a:[
+    "Sikloid — kamgap; shizoid — hissiyotga boy.",
+    "Sikloid — tez qo‘zg‘aluvchan, hissiyotga boy; shizoid — kamgap, hissiyotini cheklovchi.",
+    "Har ikkisi faqat ijtimoiy rollar natijasidir.",
+    "Kretschmer o‘smirlikdagi affektiv holatlarni inkor etgan."
+   ],
+   correct:1
+  },
+  {
+   q:"Gesell va Hall taraqqiyotni qanday model asosida tushuntirgan?",
+   a:[
+    "Biogenetik model; regressiya, stagnatsiya va progressiya.",
+    "Dialektik model; muvozanat, integratsiya va yangilanish.",
+    "Sotsiogenetik model; ijtimoiylashuv va moslashuv.",
+    "Psixodinamik model; ishonch va shubha."
+   ],
+   correct:1
+  },
+  {
+   q:"Sotsiogenetik nazariyaga oid qaysi ma’lumot xato?",
+   a:[
+    "Inson biologik mavjudot bo‘lib tug‘iladi, ijtimoiy muhitda shaxsga aylanadi.",
+    "Rollar nazariyasida jamiyat status va unga mos xulqni belgilaydi.",
+    "Individual tajriba nazariyasiga Kurt Lewin asos solgan.",
+    "Fazoviy zarurat maydoni nazariyasida xulq ehtiyoj va maqsadlar bilan bog‘liq."
+   ],
+   correct:2
+  },
+  {
+   q:"Psixogenetik yondashuvning asosiy farqi nimada?",
+   a:[
+    "Biologik va ijtimoiy omillarni inkor etadi.",
+    "Biologik va ijtimoiy omillarni inkor etmay, psixik jarayonlar rivojiga urg‘u beradi.",
+    "Faqat ijtimoiy rollarni o‘rganadi.",
+    "Faqat tana tuzilishini o‘rganadi."
+   ],
+   correct:1
+  },
+  {
+   q:"Erikson davrlari mosligini toping: 1. Ilk bolalik; 2. O‘yin yoshi; 3. O‘spirinlik; 4. Yetuklik. a) Individuallikni anglash; b) Mustaqillik yoki uyat; c) Samaradorlik yoki turg‘unlik; d) Tashabbuskorlik.",
+   a:[
+    "1-b, 2-d, 3-a, 4-c",
+    "1-d, 2-b, 3-c, 4-a",
+    "1-b, 2-a, 3-d, 4-c",
+    "1-c, 2-d, 3-a, 4-b"
+   ],
+   correct:0
+  },
+  {
+   q:"Eriksonning oltinchi va sakkizinchi davrlari mazmunini toping.",
+   a:[
+    "Oltinchi — mehnatsevarlik; sakkizinchi — yolg‘izlik.",
+    "Oltinchi — yaqinlik va sevgi yoki yolg‘izlik; sakkizinchi — hayotdan qoniqish yoki umidsizlik.",
+    "Oltinchi — ishonch; sakkizinchi — individuallik.",
+    "Har ikkisi o‘qishdagi qiyinchiliklar bilan bog‘liq."
+   ],
+   correct:1
+  },
+  {
+   q:"Spranger qarashlariga ko‘ra qaysi fikr noto‘g‘ri?",
+   a:[
+    "Qizlarda 13–19, yigitlarda 14–22 yosh oralig‘ini muhim deb hisoblagan.",
+    "Bu davrda refleksiya va individuallik anglanadi.",
+    "14–19 yoshdagi inqiroz o‘z imkoniyatlarini anglash, tanholik va tushunilmaslik hissi bilan bog‘liq.",
+    "14–19 yoshdagi inqiroz bolalikdan kattalikka o‘tish, 12–13 yoshdagi inqiroz esa tanholik bilan bog‘liq."
+   ],
+   correct:2
+  },
+  {
+   q:"Piaget intellekt rivojlanish bosqichlari ketma-ketligini toping.",
+   a:[
+    "Sensomotor 0–2; konkret 2–7; operatsiyalargacha 7–11; formal 11–12 dan.",
+    "Sensomotor 0–2; operatsiyalargacha 2–7; konkret 7–11; formal 11–12 dan.",
+    "Operatsiyalargacha 0–2; sensomotor 2–7; formal 7–11; konkret 11–12 dan.",
+    "Sensomotor 0–3; operatsiyalargacha 3–7; konkret 7–12; formal 12–18."
+   ],
+   correct:1
+  },
+  {
+   q:"Henri Wallon tasnifiga mos javobni toping.",
+   a:[
+    "Kognitiv jarayonlar: sensomotor, konkret, formal.",
+    "Motivatsion jarayonlar: chaqaloqlik, mehnatni anglash.",
+    "Emotsional va ijtimoiy jarayonlar: impulsiv harakatlar, emotsional rivojlanish, sensomotor uyg‘unlashuv, personalizm.",
+    "Biologik instinktlar: go‘daklik, o‘yin, yetuklik."
+   ],
+   correct:2
+  },  {
+   q:"Vygotskiy inqiroz davrlari ketma-ketligini toping.",
+   a:[
+    "Go‘daklik 2 oy–1 yosh; 1 yosh inqirozi; ilk bolalik 1–3; 3 yosh inqirozi; maktabgacha 3–7; 7 yosh inqirozi; maktab yoshi 8–12; 12 yosh inqirozi; o‘smirlik 14–18; 17 yosh inqirozi.",
+    "Chaqaloqlik 0–1; 1 yosh inqirozi; ilk bolalik 1–3; 3 yosh inqirozi; maktabgacha 3–6; 6 yosh inqirozi; maktab yoshi 7–11; 13 yosh inqirozi; o‘smirlik 14–17.",
+    "Go‘daklik 0–1; 2 yosh inqirozi; ilk bolalik 2–4; 4 yosh inqirozi; maktabgacha 4–7; 7 yosh inqirozi; maktab yoshi 7–11; 11 yosh inqirozi; o‘smirlik 12–16.",
+    "Go‘daklik 2 oy–1 yosh; 1 yosh inqirozi; ilk bolalik 1–3; 3 yosh inqirozi; maktabgacha 3–7; 7 yosh inqirozi; maktab yoshi 7–11; 13 yosh inqirozi; o‘smirlik 14–18; 18 yosh inqirozi."
+   ],
+   correct:0
+  },
+  {
+   q:"Bojovich va Elkonin tasniflarini qiyoslang.",
+   a:[
+    "Bojovich rolli o‘yinlar va o‘qish faoliyatini, Elkonin motivatsion rivojlanishni asos qilgan.",
+    "Bojovich motivatsion rivojlanishni, Elkonin yetakchi faoliyat turlarini asos qilgan.",
+    "Bojovich faqat kognitiv rivojlanishni, Elkonin sakkiz psixosotsial bosqichni asos qilgan.",
+    "Har ikkisi faqat biogenetik qonuniyatlarga asoslangan."
+   ],
+   correct:1
+  },
+  {
+   q:"Elkonin tasnifida yosh va yetakchi faoliyat mosligini toping: 1. Go‘daklik; 2. Ilk bolalik; 3. O‘smirlik; 4. Ilk o‘spirinlik. a) Yaqin muloqot va o‘zini anglash; b) Kasb tanlash va ta’lim; c) Emotsional muloqot; d) Predmetlar bilan harakat.",
+   a:[
+    "1-c, 2-d, 3-a, 4-b",
+    "1-d, 2-c, 3-b, 4-a",
+    "1-c, 2-a, 3-d, 4-b",
+    "1-b, 2-d, 3-a, 4-c"
+   ],
+   correct:0
+  },
+  {
+   q:"Rubinshteyn, Platonov, Parsons va Mead qarashlari mosligini toping: 1. Rubinshteyn; 2. Platonov; 3. Parsons va Mead. a) Ijtimoiy rol va faoliyat; b) Ijtimoiy rollar va mavqe; c) Ichki sharoitlar majmuasi.",
+   a:[
+    "1-a, 2-c, 3-b",
+    "1-c, 2-a, 3-b",
+    "1-b, 2-a, 3-c",
+    "1-c, 2-b, 3-a"
+   ],
+   correct:1
+  },
+  {
+   q:"Platonov shaxs tuzilmasining tarkibiy qismlarini toping.",
+   a:[
+    "Yo‘nalganlik; ijtimoiy tajriba; psixologik aks ettirish shakllari; biologik jihatdan shartlangan xususiyatlar.",
+    "Endopsixika; ekzopsixika; individuallik; subyektlik.",
+    "Psixik jarayonlar; holatlar; xususiyatlar.",
+    "O‘tmishdagi, hozirgi, kelajakdagi, ideal va dinamik Men."
+   ],
+   correct:0
+  },
+  {
+   q:"Odam, individ, shaxs va individuallik haqidagi qaysi fikr mos emas?",
+   a:[
+    "Odam ong va tafakkurga ega biologik mavjudotdir.",
+    "Shaxs ijtimoiy-psixologik sifatlar majmuasidir.",
+    "Psixik xususiyatlari bir xil bo‘lgan ikki inson mavjud bo‘lishi mumkin.",
+    "Individ lotincha individuum — ajralmas, alohida zot."
+   ],
+   correct:2
+  },
+  {
+   q:"Psixik hodisalarni uch guruhga ajratishning ilmiy-amaliy ahamiyati nima?",
+   a:[
+    "Tana tuzilishi va ruhiy xususiyatlar bog‘liqligini isbotlaydi.",
+    "Psixikaning tuzilishini tizimli tushuntiradi.",
+    "Faqat ijtimoiy muhit ta’sirini asoslaydi.",
+    "Tarixiy bosqichlarni taqqoslaydi."
+   ],
+   correct:1
+  },
+  {
+   q:"Insonni o‘rganishga oid yo‘nalishlardan qaysi biri kirmaydi?",
+   a:[
+    "Inson va tabiat; inson va jamiyat.",
+    "Inson va texnika; inson va madaniyat.",
+    "Inson va ma’naviyat; inson va koinot.",
+    "Inson va g‘ayritabiiy kuchlar; inson va irsiy kodlar."
+   ],
+   correct:3
+  },
+  {
+   q:"Har qanday shaxs subyekt bo‘la olmasligi qanday asoslanadi?",
+   a:[
+    "Subyekt faqat biologik ehtiyojlarni qondiradi.",
+    "Subyekt ongli faoliyat yuritib, o‘z harakatlarini boshqaradi; shaxs esa ijtimoiy munosabatlarda shakllanadi.",
+    "Har qanday shaxs harakatlarini ongli boshqaradi.",
+    "Subyekt bo‘lish uchun faqat endopsixika kifoya."
+   ],
+   correct:1
+  },
+  {
+   q:"Men obrazining beshta turini aniqlang.",
+   a:[
+    "Biologik, psixologik, ijtimoiy, ma’naviy, jismoniy Men.",
+    "Real, ko‘zgudagi, ijtimoiy, kasbiy, oilaviy Men.",
+    "O‘tmishdagi, hozirgi, kelajakdagi, ideal, dinamik Men.",
+    "Ongli, ongsiz, ongosti, subyektiv, obyektiv Men."
+   ],
+   correct:2
+  },
+  {
+   q:"Freud ta’limoti va boshqa yo‘nalishlar o‘rtasidagi munosabat haqida to‘g‘ri xulosani toping.",
+   a:[
+    "Freud ta’limoti biologizmga yaqin: ongsiz biologik mayllar va libido xulqqa ta’sir qiladi; unga qarama-qarshi yo‘nalish sifatida sotsiogenetik yondashuv shakllangan.",
+    "Freud sotsiogenetik nazariyaning asoschisi bo‘lgan.",
+    "Freud xulqni faqat ongli ijtimoiy rollar bilan tushuntirgan.",
+    "Freud Lewin nazariyasi bilan bir xil bo‘lib, biologik omillarni inkor etadi."
+   ],
+   correct:0
+  }
  ]
-},
-
-{
- id:2,
- title:"Blum taksonomiyasi 1-test",
- category:"Pedagogika",
- desc:"Blum taksonomiyasi va ta’lim maqsadlari bo‘yicha test.",
- tag:"Blum taksonomiyasi",
- questions:[
-  {q:"Blum taksonomiyasi nimani tizimlashtirishga xizmat qiladi?",a:["Ta’lim maqsadlarini","Faqat baholarni","Dars jadvalini","Sinf tarkibini"],correct:0},
-  {q:"Ma’lumotni eslab qolish qaysi bosqichga tegishli?",a:["Yaratish","Bilish","Tahlil","Baholash"],correct:1},
-  {q:"O‘rganilgan bilimni yangi vaziyatda ishlatish nima?",a:["Bilish","Tushunish","Qo‘llash","Baholash"],correct:2},
-  {q:"Muammoni qismlarga ajratib o‘rganish qaysi bosqich?",a:["Tahlil","Bilish","Yodlash","Tushunish"],correct:0},
-  {q:"Yangi g‘oyalar asosida mahsulot yaratish qaysi bosqich?",a:["Bilish","Tushunish","Qo‘llash","Yaratish"],correct:3}
- ]
-},
-
-{
- id:3,
- title:"Kasbiy standart – 1-test",
- category:"Kasb standarti",
- desc:"Pedagogning kasbiy faoliyati va kompetensiyalari.",
- tag:"Kasbiy standart",
- questions:[
-  {q:"Kasbiy standartning asosiy vazifasi nima?",a:["Kasbiy faoliyatga qo‘yiladigan talablarni belgilash","Faqat ish vaqtini belgilash","Faqat ta’tilni belgilash","O‘quvchilar sonini belgilash"],correct:0},
-  {q:"Pedagogik faoliyatni rejalashtirishda avvalo nima aniqlanadi?",a:["Xona rangi","Maqsad va kutilayotgan natija","Tanaffus vaqti","O‘quvchi kiyimi"],correct:1},
-  {q:"Kasbiy kompetensiya nimani anglatadi?",a:["Faqat nazariy bilimni","Bilim, ko‘nikma va malakani faoliyatda qo‘llashni","Faqat ish stajini","Faqat hujjat yuritishni"],correct:1},
-  {q:"Pedagog faoliyatini tahlil qilishdan maqsad nima?",a:["Kamchilikni yashirish","Faoliyatni takomillashtirish","Darsni bekor qilish","Bahoni oshirish"],correct:1},
-  {q:"Kasbiy rivojlanishning muhim yo‘li qaysi?",a:["O‘z ustida muntazam ishlash","Yangiliklardan voz kechish","Tahlil qilmaslik","Faqat eski usulda ishlash"],correct:0}
- ]
-},
-
-{
- id:4,
- title:"Pedagogik mahorat – 1-test",
- category:"Pedagogika",
- desc:"Pedagogik mahorat va ta’lim jarayoni bo‘yicha savollar.",
- tag:"Pedagogik mahorat",
- questions:[
-  {q:"Pedagogik mahoratning muhim tarkibiy qismi qaysi?",a:["Pedagogik texnika","Faqat tashqi ko‘rinish","Faqat ish staji","Faqat hujjatlar"],correct:0},
-  {q:"Pedagogik muloqotning asosiy maqsadi nima?",a:["Ta’lim-tarbiya jarayonini samarali tashkil etish","O‘quvchini jazolash","Faqat nazorat qilish","Faqat buyruq berish"],correct:0},
-  {q:"Refleksiya nima?",a:["O‘z faoliyatini tahlil qilish","Boshqalarni ayblash","Ma’lumotni yodlash","Faqat kuzatish"],correct:0},
-  {q:"Individual yondashuv nimani nazarda tutadi?",a:["O‘quvchi xususiyatlarini hisobga olish","Hamma bilan bir xil usulda ishlash","Faqat kuchli o‘quvchilarni tanlash","Faqat baholash"],correct:0},
-  {q:"Pedagogik takt nima?",a:["Muloqotda me’yor va odobni saqlash","Qattiq gapirish","Faqat buyruq berish","Darsni tez tugatish"],correct:0}
- ]
-},
-
-{
- id:5,
- title:"O‘smirlar psixologiyasi – 1-test",
- category:"Psixologiya",
- desc:"O‘smirlik davrining psixologik xususiyatlari.",
- tag:"Yosh davrlari psixologiyasi",
- questions:[
-  {q:"O‘smirlik davrida yetakchi ehtiyojlardan biri qaysi?",a:["Mustaqillikka intilish","Faqat o‘yinga ehtiyoj","Faqat uyqu","Faqat ovqatlanish"],correct:0},
-  {q:"O‘smirning tengdoshlar bilan muloqoti nima uchun muhim?",a:["Ijtimoiy tajriba va o‘zini anglash uchun","Faqat vaqt o‘tkazish uchun","Faqat baho olish uchun","Faqat dam olish uchun"],correct:0},
-  {q:"O‘smirlik davrida o‘zini anglash qanday jarayon?",a:["O‘z xususiyatlari va imkoniyatlarini tushunish","Faqat boshqalarni kuzatish","Faqat taqlid qilish","Faqat yodlash"],correct:0},
-  {q:"O‘smir bilan ishlashda qaysi yondashuv maqsadga muvofiq?",a:["Hurmat va hamkorlikka asoslangan yondashuv","Faqat jazolash","Kamsitish","E’tiborsizlik"],correct:0},
-  {q:"O‘smirlik davrida hissiy o‘zgarishlar qanday namoyon bo‘lishi mumkin?",a:["Kayfiyatning o‘zgaruvchanligi","Hissiyotlarning butunlay yo‘qolishi","Faqat xotiraning yo‘qolishi","Faqat nutqning to‘xtashi"],correct:0}
- ]
-}
-];
-
-/* O'ZGARUVCHILAR */
+},/* O'ZGARUVCHILAR */
 let category="Barchasi";
 let tab="all";
 let currentTest=null;
@@ -687,7 +863,7 @@ let testFinished=false;
 let totalPoints=Number(localStorage.getItem("rax_points")||0);
 let completed=JSON.parse(localStorage.getItem("rax_completed")||"[]");
 
-/* FAQAT 25 SAVOLLIK TEST UCHUN TAYMER */
+/* 25 SAVOLLIK TESTLAR UCHUN TAYMER */
 let quizTimerInterval=null;
 let remainingSeconds=0;
 
@@ -726,16 +902,22 @@ function updateQuizTimer(){
 function stopQuizTimer(){
  clearInterval(quizTimerInterval);
  quizTimerInterval=null;
+
  const timer=document.getElementById("quizTimer");
  if(timer) timer.style.display="none";
 }
 
 /* SAHIFANI OCHISH */
 function showPage(id,index){
- document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.querySelectorAll(".page").forEach(p=>{
+  p.classList.remove("active");
+ });
+
  document.getElementById(id).classList.add("active");
 
- document.querySelectorAll(".nav").forEach(n=>n.classList.remove("active"));
+ document.querySelectorAll(".nav").forEach(n=>{
+  n.classList.remove("active");
+ });
 
  if(index!==undefined && document.querySelectorAll(".nav")[index]){
   document.querySelectorAll(".nav")[index].classList.add("active");
@@ -751,7 +933,10 @@ function openCategory(value){
  showPage("testsPage",1);
 
  document.querySelectorAll(".chip").forEach(c=>{
-  c.classList.toggle("active",c.textContent.trim().startsWith(value));
+  c.classList.toggle(
+   "active",
+   c.textContent.trim().startsWith(value)
+  );
  });
 
  renderTests();
@@ -760,14 +945,25 @@ function openCategory(value){
 /* TESTLAR FILTRI */
 function setTab(value){
  tab=value;
- document.getElementById("allTab").classList.toggle("active",value==="all");
- document.getElementById("mineTab").classList.toggle("active",value==="mine");
+
+ document.getElementById("allTab").classList.toggle(
+  "active",value==="all"
+ );
+
+ document.getElementById("mineTab").classList.toggle(
+  "active",value==="mine"
+ );
+
  renderTests();
 }
 
 function setCategory(value,btn){
  category=value;
- document.querySelectorAll(".chip").forEach(c=>c.classList.remove("active"));
+
+ document.querySelectorAll(".chip").forEach(c=>{
+  c.classList.remove("active");
+ });
+
  btn.classList.add("active");
  renderTests();
 }
@@ -778,10 +974,16 @@ function renderTests(){
  const list=document.getElementById("testList");
 
  let filtered=tests.filter(t=>{
-  let matchCategory=category==="Barchasi"||t.category===category;
-  let matchSearch=t.title.toLowerCase().includes(search)||
+  let matchCategory=
+   category==="Barchasi"||t.category===category;
+
+  let matchSearch=
+   t.title.toLowerCase().includes(search)||
    t.desc.toLowerCase().includes(search);
-  let matchTab=tab==="all"||completed.includes(t.id);
+
+  let matchTab=
+   tab==="all"||completed.includes(t.id);
+
   return matchCategory&&matchSearch&&matchTab;
  });
 
@@ -797,16 +999,23 @@ function renderTests(){
   <article class="test-card">
    <div class="tags">
     <span class="tag">♧ ${t.tag}</span>
-    <span class="tag open">${completed.includes(t.id)?"Ishlangan":"Ochiq"}</span>
+    <span class="tag open">
+     ${completed.includes(t.id)?"Ishlangan":"Ochiq"}
+    </span>
    </div>
+
    <h3>${t.title}</h3>
    <p class="test-desc">${t.desc}</p>
+
    <div class="details">
     <span>☷ ${t.questions.length} savol</span>
-    <span>◷ ${t.id===6?"30 daqiqa":"Vaqtsiz"}</span>
+    <span>◷ ${t.id===6||t.id===7?"30 daqiqa":"Vaqtsiz"}</span>
     <span>♙ ${completed.includes(t.id)?"✓ Bajarilgan":"Yangi"}</span>
    </div>
-   <button class="start" onclick="startTest(${t.id})">▷ &nbsp; Ishlash</button>
+
+   <button class="start" onclick="startTest(${t.id})">
+    ▷ &nbsp; Ishlash
+   </button>
   </article>`;
  });
 }
@@ -824,7 +1033,7 @@ function startTest(id){
 
  showPage("quizPage");
 
- if(currentTest.id===6){
+ if(currentTest.id===6||currentTest.id===7){
   startQuizTimer();
  }else{
   stopQuizTimer();
@@ -834,20 +1043,29 @@ function startTest(id){
 }
 
 /* SAVOLNI CHIQARISH */
-function showQuestion(){
- const q=currentTest.questions[questionIndex];
+function showQuestion(){ const q=currentTest.questions[questionIndex];
 
- document.getElementById("questionNumber").textContent=(questionIndex+1)+"-savol";
- document.getElementById("questionCount").textContent=currentTest.questions.length+" ta";
+ document.getElementById("questionNumber").textContent=
+  (questionIndex+1)+"-savol";
+
+ document.getElementById("questionCount").textContent=
+  currentTest.questions.length+" ta";
+
  document.getElementById("progressBar").style.width=
   (questionIndex/currentTest.questions.length*100)+"%";
+
  document.getElementById("questionText").textContent=q.q;
+
  document.getElementById("feedback").className="feedback";
  document.getElementById("feedback").textContent="";
- document.getElementById("nextBtn").textContent="Javobni tasdiqlash";
+
+ document.getElementById("nextBtn").textContent=
+  "Javobni tasdiqlash";
 
  document.getElementById("options").innerHTML=q.a.map((a,i)=>
-  `<button class="option" onclick="chooseAnswer(${i})">${"ABCD"[i]}) ${a}</button>`
+  `<button class="option" onclick="chooseAnswer(${i})">
+   ${"ABCD"[i]}) ${a}
+  </button>`
  ).join("");
 
  selected=null;
@@ -857,6 +1075,7 @@ function showQuestion(){
 /* JAVOB TANLASH */
 function chooseAnswer(i){
  if(answered)return;
+
  selected=i;
 
  document.querySelectorAll(".option").forEach((b,n)=>{
@@ -877,6 +1096,7 @@ function nextQuestion(){
   }
 
   answered=true;
+
   const buttons=document.querySelectorAll(".option");
   buttons[q.correct].classList.add("correct");
 
@@ -889,15 +1109,20 @@ function nextQuestion(){
    feedback.style.color="#26865b";
   }else{
    buttons[selected].classList.add("wrong");
-   feedback.textContent="✗ Noto‘g‘ri javob. To‘g‘ri javob: "+q.a[q.correct];
+
+   feedback.textContent=
+    "✗ Noto‘g‘ri javob. To‘g‘ri javob: "+q.a[q.correct];
+
    feedback.style.background="#fff0f1";
    feedback.style.color="#c34b55";
   }
 
   feedback.classList.add("show");
+
   document.getElementById("nextBtn").textContent=
    questionIndex===currentTest.questions.length-1
    ?"Natijani ko‘rish":"Keyingi savol →";
+
   return;
  }
 
@@ -911,9 +1136,9 @@ function nextQuestion(){
 
 /* TEST NATIJASI */
 async function finishTest(){
- if(testFinished || !currentTest)return;
- testFinished=true;
+ if(testFinished||!currentTest)return;
 
+ testFinished=true;
  stopQuizTimer();
 
  const total=currentTest.questions.length;
@@ -924,12 +1149,18 @@ async function finishTest(){
 
  if(!completed.includes(currentTest.id)){
   completed.push(currentTest.id);
-  localStorage.setItem("rax_completed",JSON.stringify(completed));
+  localStorage.setItem(
+   "rax_completed",
+   JSON.stringify(completed)
+  );
  }
 
- document.getElementById("resultPercent").textContent=percent+"%";
+ document.getElementById("resultPercent").textContent=
+  percent+"%";
+
  document.getElementById("resultTitle").textContent=
-  percent>=80?"Ajoyib natija!":percent>=60?"Yaxshi natija!":"Yana mashq qiling!";
+  percent>=80?"Ajoyib natija!":
+  percent>=60?"Yaxshi natija!":"Yana mashq qiling!";
 
  document.getElementById("resultText").textContent=
   `${total} ta savoldan ${score} tasiga to‘g‘ri javob berdingiz.`;
@@ -943,9 +1174,13 @@ async function finishTest(){
    .from("test_results")
    .insert([{
     telegram_id:
-     window.Telegram?.WebApp?.initDataUnsafe?.user?.id?.toString()||"web_user",
+     window.Telegram?.WebApp?.initDataUnsafe?.user?.id?.toString()||
+     "web_user",
+
     full_name:
-     window.Telegram?.WebApp?.initDataUnsafe?.user?.first_name||"Foydalanuvchi",
+     window.Telegram?.WebApp?.initDataUnsafe?.user?.first_name||
+     "Foydalanuvchi",
+
     score:score,
     total:total,
     percentage:percent
@@ -978,6 +1213,7 @@ function updateProfile(){
 function updateTelegramProfile(){
  try{
   const user=Telegram.WebApp.initDataUnsafe.user;
+
   if(user){
    document.getElementById("profileName").textContent=
     [user.first_name,user.last_name].filter(Boolean).join(" ");
@@ -1001,14 +1237,18 @@ updateTelegramProfile();
  <div class="premium-info">
   <h3>💳 HUMO KARTA</h3>
   <p id="premiumCard">9860030195708703</p>
-  <button class="pay-btn" onclick="copyPremiumCard()">📋 Karta raqamini nusxalash</button>
+  <button class="pay-btn" onclick="copyPremiumCard()">
+   📋 Karta raqamini nusxalash
+  </button>
  </div>
 
  <div class="premium-info">
   <h3>📩 To‘lov chekini yuborish</h3>
   <p>To‘lovni amalga oshirgach, chekni administratorga yuboring.</p>
   <input id="payerName" placeholder="Ism va familiyangiz">
-  <button class="receipt-btn" onclick="sendPremiumReceipt()">Chek yuborish</button>
+  <button class="receipt-btn" onclick="sendPremiumReceipt()">
+   Chek yuborish
+  </button>
  </div>
 
  <p>To‘lov administrator tomonidan tekshiriladi.</p>
@@ -1022,7 +1262,7 @@ document.getElementById("premiumCard").textContent=
  PREMIUM_CARD.replace(/(.{4})/g,"$1 ").trim();
 
 function copyPremiumCard(){
- if(navigator.clipboard && navigator.clipboard.writeText){
+ if(navigator.clipboard&&navigator.clipboard.writeText){
   navigator.clipboard.writeText(PREMIUM_CARD)
    .then(()=>alert("Karta raqami nusxalandi."))
    .catch(()=>alert("Karta raqami: "+PREMIUM_CARD));
@@ -1053,37 +1293,43 @@ function sendPremiumReceipt(){
 
 <!-- ADMIN PANEL -->
 <section id="adminPage" style="display:none;padding:18px 14px 90px;">
-  <h2 style="color:#6256e8;">🔐 ADMIN PANEL</h2>
-  <p>Faqat administrator uchun</p>
+ <h2 style="color:#6256e8;">🔐 ADMIN PANEL</h2>
+ <p>Faqat administrator uchun</p>
 
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
-    <div style="background:#f0edff;padding:16px;border-radius:14px;">
-      <small>Jami foydalanuvchilar</small>
-      <h2 id="adminUsersCount">0</h2>
-    </div>
-    <div style="background:#eaf7ff;padding:16px;border-radius:14px;">
-      <small>Test topshirishlar</small>
-      <h2 id="adminTestsCount">0</h2>
-    </div>
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+  <div style="background:#f0edff;padding:16px;border-radius:14px;">
+   <small>Jami foydalanuvchilar</small>
+   <h2 id="adminUsersCount">0</h2>
   </div>
 
-  <h3>Foydalanuvchilar</h3>
-  <div id="adminUsersList">Ma’lumotlar hali yuklanmagan.</div>
+  <div style="background:#eaf7ff;padding:16px;border-radius:14px;">
+   <small>Test topshirishlar</small>
+   <h2 id="adminTestsCount">0</h2>
+  </div>
+ </div>
 
-  <h3>Test natijalari</h3>
-  <div id="adminResultsList">Ma’lumotlar hali yuklanmagan.</div>
+ <h3>Foydalanuvchilar</h3>
+ <div id="adminUsersList">
+  Ma’lumotlar hali yuklanmagan.
+ </div>
+
+ <h3>Test natijalari</h3>
+ <div id="adminResultsList">
+  Ma’lumotlar hali yuklanmagan.
+ </div>
 </section>
 
 <script>
 (function(){
-  const ADMIN_ID = "5222537476";
-  const tgUser = window.Telegram?.WebApp?.initDataUnsafe?.user;
+ const ADMIN_ID="5222537476";
+ const tgUser=window.Telegram?.WebApp?.initDataUnsafe?.user;
 
-  if (tgUser && String(tgUser.id) === ADMIN_ID) {
-    const page = document.getElementById("adminPage");
-    if (page) page.style.display = "block";
-  }
+ if(tgUser&&String(tgUser.id)===ADMIN_ID){
+  const page=document.getElementById("adminPage");
+  if(page)page.style.display="block";
+ }
 })();
+</script>
 
-</script></body>
+</body>
 </html>
