@@ -1142,7 +1142,6 @@ async function finishTest(){
 
  testFinished=true;
  stopQuizTimer();
-
 {
  id: 25,
  title: "Psixologiya — Oliy toifa 25 ta murakkab test",
@@ -1202,7 +1201,6 @@ async function finishTest(){
  a:["Ehtiyoj — motiv — maqsadli harakat — ustanovka","Affekt — stereotip — stress","Ambivalent hissiyot — maydon nazariyasi","Gallyutsinatsiya — sensibilizatsiya — affekt"],correct:0}
  ]
  }
- 
  const total=currentTest.questions.length;
  const percent=Math.round(score/total*100);
 
